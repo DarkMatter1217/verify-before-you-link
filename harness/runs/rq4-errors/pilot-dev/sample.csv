@@ -1,0 +1,21 @@
+item,model,prompt,slice,group,project,requirement,code,share,claims
+QW-K01,qwen2.5-coder-14b,examples,dev,false link kept,eTour_en,UC2.txt,CardBC.java,0.20,5
+QW-K02,qwen2.5-coder-14b,examples,dev,false link kept,eTour_en,UC2.txt,IDBCulturalHeritage.java,0.80,5
+QW-K03,qwen2.5-coder-14b,examples,dev,false link kept,iTrust,UC3S1.txt,AuthDAO.java,0.80,5
+QW-K04,qwen2.5-coder-14b,examples,dev,false link kept,eTour_en,UC13.txt,TouristAgencyManager.java,0.60,5
+QW-R01,qwen2.5-coder-14b,examples,dev,false link removed,SMOS,SMOS30.txt,TestRegister.txt,0.00,5
+QW-R02,qwen2.5-coder-14b,examples,dev,false link removed,SMOS,SMOS13.txt,ServletShowClassroomManagement.txt,0.00,5
+QW-R03,qwen2.5-coder-14b,examples,dev,false link removed,iTrust,UC22S2.txt,TransactionType.java,0.00,0
+QW-L01,qwen2.5-coder-14b,examples,dev,correct link lost,iTrust,UC36S3.txt,MonitorAdverseEventAction.java,0.00,5
+QW-L02,qwen2.5-coder-14b,examples,dev,correct link lost,iTrust,UC18E1.txt,HospitalBeanValidator.java,0.00,0
+QW-L03,qwen2.5-coder-14b,examples,dev,correct link lost,SMOS,SMOS55.txt,ServletUpdateRegister.txt,0.00,5
+LL-K01,llama3.1-8b,definition+summary,dev,false link kept,iTrust,UC3S1.txt,AuthDAO.java,0.60,5
+LL-K02,llama3.1-8b,definition+summary,dev,false link kept,eTour_en,UC13.txt,TouristTableModel.java,0.40,5
+LL-K03,llama3.1-8b,definition+summary,dev,false link kept,eTour_en,UC2.txt,TouristAgencyManager.java,0.20,5
+LL-K04,llama3.1-8b,definition+summary,dev,false link kept,SMOS,SMOS50.txt,ServletShowUserClassroomForm.txt,0.40,5
+LL-R01,llama3.1-8b,definition+summary,dev,false link removed,SMOS,SMOS24.txt,ServletShowTeacherTeachingFormByClass.txt,0.00,5
+LL-R02,llama3.1-8b,definition+summary,dev,false link removed,iTrust,UC30S1.txt,ViewMyMessagesAction.java,0.00,5
+LL-R03,llama3.1-8b,definition+summary,dev,false link removed,iTrust,UC40S2.txt,TransactionType.java,0.00,5
+LL-L01,llama3.1-8b,definition+summary,dev,correct link lost,SMOS,SMOS30.txt,ServletInsertJustify.txt,0.00,5
+LL-L02,llama3.1-8b,definition+summary,dev,correct link lost,SMOS,SMOS55.txt,ServletUpdateRegister.txt,0.00,5
+LL-L03,llama3.1-8b,definition+summary,dev,correct link lost,SMOS,SMOS41.txt,ServletInsertNewNote.txt,0.00,5

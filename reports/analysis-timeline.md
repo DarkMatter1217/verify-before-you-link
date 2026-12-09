@@ -105,3 +105,33 @@ For the verification runs, the links these readings would add were never verifie
 - When Qwen writes no tag, it mostly says "No" (90–100% of those answers). But its untagged "Yes" answers are right more often than its tagged ones: 57–77% of them are correct links, against 30–47% of its tagged "yes" answers. The strict rule throws away Qwen's most reliable links.
 - For Llama, the missing tag costs little (at most 0.010 F1): its hidden "yes" decisions are mostly wrong (13–38% correct, about as often as its tagged "yes" answers, 17–30%).
 - This finding only explains the strict results. All RQ1–RQ3 results stay on LiSSA's strict rule, as the proposal fixes.
+
+## 2026-12-09: RQ4, error sample drawn and codebook version 1
+
+**What was done** (no new model calls)
+- New script `harness/error_sample.py`. Errors come from each model's best prompt (Qwen `examples`, Llama `definition+summary`) with verification at τ = 0.2, strict parsing, test slice. Only accepted links can be verified, so there are three groups:
+  - **K, false link kept:** accepted, not a gold link, kept by verification;
+  - **R, false link removed:** accepted, not a gold link, removed by verification;
+  - **L, correct link lost:** accepted, a gold link, removed by verification.
+- Sample: 50 errors per model, 17 from K, 17 from R and 16 from L, drawn at random with seed 5187 (the seed of the dev/test split). Every group was large enough, so no group needed filling.
+
+| Model | K (false kept) | R (false removed) | L (correct lost) | Drawn |
+|---|---|---|---|---|
+| Qwen, examples | 145 | 149 | 76 | 17 / 17 / 16 |
+| Llama, definition+summary | 776 | 239 | 103 | 17 / 17 / 16 |
+
+- One evidence sheet per error (`harness/runs/rq4-errors/test/sheets-<model>.md`): the requirement, the gold links of the requirement, the code file's outline (and the code itself when the outline is short), the model's answer, and every claim with its verdict and the code the checker was shown.
+- **Codebook version 1** (`harness/runs/rq4-errors/codebook.md`), built from a pilot of 20 dev-slice errors (`harness/runs/rq4-errors/pilot-dev/`), starting from the proposal's list of codes. Question A (groups K and R): why did the model accept a false link? Question B (group L): why did verification remove a correct link? Next: both coders code the pilot, the codebook is corrected where they disagree, and then it is frozen before anyone codes the test sample.
+
+**Cited names in all claims** (`harness/runs/rq4-errors/test/names.md`; counted, no judgement needed)
+
+| Run | Claims | Name check failed: a local variable, parameter or other word used in the file | Name check failed: an expression or call | Name check failed: invented (found nowhere) | Class name checked against its constructor only |
+|---|---|---|---|---|---|
+| Qwen baseline | 2,803 | 19% | 5% | 0.1% | 8% |
+| Qwen examples | 2,315 | 21% | 6% | 0.2% | 7% |
+| Llama baseline | 15,777 | 18% | 20% | 0.5% | 5% |
+| Llama definition+summary | 7,184 | 19% | 25% | 0.5% | 4% |
+
+**What it shows**
+- The proposal expected "invented identifiers". They are rare (at most 0.5% of claims). The models cite real code, but often not a declared class, method or field: 24–44% of all claims fail the name check because they cite a local variable, a parameter or a whole expression (for example `mR.insertJustify(justify, absence)`). Llama also cites an empty name in 1–2% of claims.
+- 4–8% of claims cite a class name, and the checker is then shown only that class's constructor (the code looks up methods and constructors of that name before the class itself). Of these claims, 23–25% are supported for Qwen and 54–62% for Llama.

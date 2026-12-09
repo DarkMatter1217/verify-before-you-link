@@ -1,0 +1,111 @@
+{
+ "qwen2.5-coder-14b baseline": {
+  "claims": 2803,
+  "kinds": {
+   "declared": 1876,
+   "not declared: a word used in the file (local variable, parameter, other class)": 524,
+   "declared: class name, checked against its constructor": 230,
+   "not declared: an expression, call or several names": 140,
+   "not declared: found nowhere in the project (invented)": 4,
+   "declared after removing qualifiers or parameters": 29
+  },
+  "verdicts": {
+   "declared | supported": 896,
+   "not declared: a word used in the file (local variable, parameter, other class) | identifier-not-declared": 524,
+   "declared | unsupported": 322,
+   "declared | unclear": 658,
+   "declared: class name, checked against its constructor | unclear": 105,
+   "declared: class name, checked against its constructor | unsupported": 67,
+   "not declared: an expression, call or several names | identifier-not-declared": 140,
+   "declared: class name, checked against its constructor | supported": 58,
+   "not declared: found nowhere in the project (invented) | identifier-not-declared": 4,
+   "declared after removing qualifiers or parameters | supported": 17,
+   "declared after removing qualifiers or parameters | unsupported": 5,
+   "declared after removing qualifiers or parameters | unclear": 7
+  }
+ },
+ "qwen2.5-coder-14b examples": {
+  "claims": 2315,
+  "kinds": {
+   "declared": 1506,
+   "declared: class name, checked against its constructor": 159,
+   "not declared: a word used in the file (local variable, parameter, other class)": 495,
+   "not declared: an expression, call or several names": 136,
+   "not declared: declared in another file of the project": 1,
+   "not declared: found nowhere in the project (invented)": 5,
+   "declared after removing qualifiers or parameters": 13
+  },
+  "verdicts": {
+   "declared | supported": 838,
+   "declared: class name, checked against its constructor | unsupported": 51,
+   "not declared: a word used in the file (local variable, parameter, other class) | identifier-not-declared": 495,
+   "declared | unsupported": 244,
+   "declared | unclear": 424,
+   "declared: class name, checked against its constructor | unclear": 71,
+   "not declared: an expression, call or several names | identifier-not-declared": 136,
+   "declared: class name, checked against its constructor | supported": 37,
+   "not declared: declared in another file of the project | identifier-not-declared": 1,
+   "not declared: found nowhere in the project (invented) | identifier-not-declared": 5,
+   "declared after removing qualifiers or parameters | supported": 12,
+   "declared after removing qualifiers or parameters | unsupported": 1
+  }
+ },
+ "llama3.1-8b baseline": {
+  "claims": 15777,
+  "kinds": {
+   "declared: class name, checked against its constructor": 840,
+   "not declared: a word used in the file (local variable, parameter, other class)": 2890,
+   "declared": 6732,
+   "not declared: an expression, call or several names": 3114,
+   "declared after removing qualifiers or parameters": 1801,
+   "empty": 304,
+   "not declared: found nowhere in the project (invented)": 78,
+   "not declared: declared in another file of the project": 18
+  },
+  "verdicts": {
+   "declared: class name, checked against its constructor | supported": 521,
+   "declared: class name, checked against its constructor | unsupported": 311,
+   "not declared: a word used in the file (local variable, parameter, other class) | identifier-not-declared": 2890,
+   "declared | unsupported": 2006,
+   "not declared: an expression, call or several names | identifier-not-declared": 3114,
+   "declared | supported": 4662,
+   "declared after removing qualifiers or parameters | supported": 1314,
+   "empty | identifier-not-declared": 304,
+   "not declared: found nowhere in the project (invented) | identifier-not-declared": 78,
+   "declared after removing qualifiers or parameters | unclear": 6,
+   "declared | unclear": 64,
+   "declared after removing qualifiers or parameters | unsupported": 481,
+   "declared: class name, checked against its constructor | unclear": 8,
+   "not declared: declared in another file of the project | identifier-not-declared": 18
+  }
+ },
+ "llama3.1-8b definition+summary": {
+  "claims": 7184,
+  "kinds": {
+   "not declared: a word used in the file (local variable, parameter, other class)": 1381,
+   "not declared: an expression, call or several names": 1770,
+   "declared": 2865,
+   "declared after removing qualifiers or parameters": 772,
+   "not declared: found nowhere in the project (invented)": 34,
+   "declared: class name, checked against its constructor": 258,
+   "empty": 96,
+   "not declared: declared in another file of the project": 8
+  },
+  "verdicts": {
+   "not declared: a word used in the file (local variable, parameter, other class) | identifier-not-declared": 1381,
+   "not declared: an expression, call or several names | identifier-not-declared": 1770,
+   "declared | supported": 2015,
+   "declared after removing qualifiers or parameters | supported": 576,
+   "declared | unsupported": 819,
+   "not declared: found nowhere in the project (invented) | identifier-not-declared": 34,
+   "declared: class name, checked against its constructor | unsupported": 114,
+   "declared: class name, checked against its constructor | supported": 140,
+   "declared after removing qualifiers or parameters | unclear": 3,
+   "declared | unclear": 31,
+   "empty | identifier-not-declared": 96,
+   "declared after removing qualifiers or parameters | unsupported": 193,
+   "not declared: declared in another file of the project | identifier-not-declared": 8,
+   "declared: class name, checked against its constructor | unclear": 4
+  }
+ }
+}

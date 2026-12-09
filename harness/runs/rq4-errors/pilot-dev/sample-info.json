@@ -1,0 +1,22 @@
+{
+ "slice": "dev",
+ "seed": 5187,
+ "per_model": 10,
+ "tau": 0.2,
+ "best_prompts": {
+  "qwen2.5-coder-14b": "examples",
+  "llama3.1-8b": "definition+summary"
+ },
+ "group_sizes": {
+  "qwen2.5-coder-14b": {
+   "K": 32,
+   "R": 38,
+   "L": 18
+  },
+  "llama3.1-8b": {
+   "K": 176,
+   "R": 40,
+   "L": 27
+  }
+ }
+}
