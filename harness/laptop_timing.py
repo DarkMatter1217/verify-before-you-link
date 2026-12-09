@@ -23,6 +23,7 @@ time it took when it was asked, so stopping and continuing changes nothing. A ca
     python3 harness/laptop_timing.py                  # the whole sample (about 4-6 hours)
     python3 harness/laptop_timing.py --hours 3        # stop after 3 hours; the same command continues
     python3 harness/laptop_timing.py --report-only    # rebuild the tables from the saved answers
+    python3 harness/laptop_timing.py --report-only --chip apple-m5-pro   # the same on another Mac
 
 Outputs in harness/runs/laptop-timing/: timing.md (the tables), calls.csv (one row per timed call), requirements.csv
 (one row per requirement and configuration), environment.json, steps.jsonl, driver.log, the run.py and verify.py run
@@ -119,9 +120,9 @@ def sha256(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def device_label():
+def device_label(chip=None):
     """The cache and run-folder name of this measurement: the chip plus '-timing', so nothing else is reused."""
-    return f"{llm.device_name()}-timing"
+    return f"{chip or llm.device_name()}-timing"
 
 
 def verified(model):
@@ -460,8 +461,13 @@ def median(values, digits=0):
     return "—" if not values else f"{statistics.median(values):,.{digits}f}"
 
 
-def report(models, per_project):
-    device = device_label()
+def report(models, per_project, chip=None):
+    device = device_label(chip)
+    for model in models:  # on another Mac, the saved answers are only in answers/, gzipped
+        path = lc.HARNESS / "cache" / f"{lc.model_tag(model)}__{device}.jsonl"
+        saved = OUT / "answers" / f"{path.name}.gz"
+        if not path.exists() and saved.exists():
+            path.write_bytes(gzip.decompress(saved.read_bytes()))
     pairs, calls, requirements = collect(models, per_project, device)
     env = json.loads((OUT / "environment.json").read_text()) if (OUT / "environment.json").exists() else {}
     steps = [json.loads(line) for line in (OUT / "steps.jsonl").read_text().splitlines()
@@ -605,12 +611,16 @@ def main():
     parser.add_argument("--allow-other-ollama", action="store_true", help=f"run with an Ollama other than {OLLAMA_VERSION}")
     parser.add_argument("--allow-partial-gpu", action="store_true", help="run even if a model is not fully on the GPU")
     parser.add_argument("--ollama-url", default="http://127.0.0.1:11434")
+    parser.add_argument("--chip", help="with --report-only: the chip the answers were saved under "
+                        "(Rahul's laptop: apple-m5-pro)")
     args = parser.parse_args()
+    if args.chip and not args.report_only:
+        parser.error("--chip only works with --report-only")
     models = args.model or list(MODELS)
     url = args.ollama_url
     OUT.mkdir(parents=True, exist_ok=True)
     if args.report_only:
-        report(models, args.per_project)
+        report(models, args.per_project, args.chip)
         return
 
     # Same inputs as the test slice

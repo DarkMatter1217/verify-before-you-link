@@ -19,6 +19,8 @@ Usage (from anywhere; only the standard library is needed):
     python3 run_rq1_benchmark.py --seeds 1      # stop after the first pass
     python3 run_rq1_benchmark.py --hours 6      # run in batches: stop after 6 hours, the same command continues
     python3 run_rq1_benchmark.py --report-only  # rebuild the report from the results so far, and show the progress
+    python3 run_rq1_benchmark.py --report-only --run-id rq1-laptop --seeds 1 --cache-dir cache-local-r2c-laptop
+                                                # rebuild the laptop run's report from its own saved answers
 
 Outputs go to LiSSA-RATLR-V2/lissa/results-local/rq1/ (rq1-smoke/ for --smoke); rq1-report.md is rebuilt after every
 config. The answers are cached in cache-local-r2c/ (cache-local-smoke/). The GPT-4o results are only read.
@@ -647,7 +649,7 @@ def eta_lines(run_dir, runs, llms):
     return lines
 
 
-def write_report(run_dir, runs, llms, smoke):
+def write_report(run_dir, runs, llms, smoke, cache_root=None):
     local = local_results(run_dir)
     published = published_results()
     projects = list(PROJECTS)
@@ -696,7 +698,7 @@ def write_report(run_dir, runs, llms, smoke):
         "",
         *integrity_checks(run_dir, smoke),
         "",
-        *answer_checks(llms, LISSA / CACHE_ROOTS[smoke]),
+        *answer_checks(llms, cache_root or LISSA / CACHE_ROOTS[smoke]),
         "",
         "## Models and hardware evidence",
         "",
@@ -756,7 +758,11 @@ def main():
     parser.add_argument("--allow-partial-gpu", action="store_true", help="accept models not fully on the GPU")
     parser.add_argument("--ollama-url", default="http://127.0.0.1:11434")
     parser.add_argument("--run-id", help="output folder name (default: rq1, or rq1-smoke with --smoke)")
+    parser.add_argument("--cache-dir", help="with --report-only: the folder of saved answers to read "
+                        "(the laptop run's answers are in cache-local-r2c-laptop)")
     args = parser.parse_args()
+    if args.cache_dir and not args.report_only:
+        parser.error("--cache-dir only works with --report-only")
     args.llm = [llm for llm in LLMS if llm in (args.llm or LLMS)]
     if args.hours is not None and args.hours <= 0:
         parser.error("--hours must be greater than 0")
@@ -774,7 +780,7 @@ def main():
             sys.exit(f"{run_dir} does not exist yet.")
         if args.smoke:
             shrink_to_smoke(runs, run_dir, args.smoke_requirements)
-        write_report(run_dir, runs, args.llm, args.smoke)
+        write_report(run_dir, runs, args.llm, args.smoke, LISSA / args.cache_dir if args.cache_dir else None)
         echo(progress_line(runs, run_dir))
         echo(f"Report: {run_dir / 'rq1-report.md'}")
         return

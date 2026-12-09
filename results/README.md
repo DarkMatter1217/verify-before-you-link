@@ -132,4 +132,7 @@ python3 harness/analyze.py --parser strict table harness/runs/baseline__qwen2.5-
 python3 harness/evaluate.py --slice dev --links SMOS=<traceLinks-SMOS…csv> eTour_en=<…> iTrust=<…>
 python3 harness/error_sample.py agree --out harness/runs/rq4-errors/test    # RQ4 agreement (κ)
 python3 harness/error_sample.py results --out harness/runs/rq4-errors/test  # RQ4 final code counts
+python3 run_rq1_benchmark.py --report-only --run-id rq1-laptop --seeds 1 --cache-dir cache-local-r2c-laptop  # RQ1 report, laptop run
+python3 run_rq1_benchmark.py --report-only --run-id rq1 --seeds 1  # RQ1 report, Colab run
+python3 harness/laptop_timing.py --report-only --chip apple-m5-pro  # RQ4 laptop times, on any Mac
 ```

@@ -77,3 +77,12 @@ After the runs, the comments and docstrings in `harness/*.py` and `run_rq1_bench
 **The code itself did not change.** We checked this by comparing the parsed code of every file before and after, with docstrings removed.
 Because comments are part of a file's bytes, the file hashes stored in each run's `run.json` belong to the earlier wording.
 The Colab scripts in `colab/` are byte-for-byte the versions that ran.
+
+## 6. Rebuilding two reports on another computer (9 Dec 2026)
+
+Two reports could only be rebuilt on the machine that made them. Each script got one option, used only with `--report-only`; nothing else changed.
+
+| File | Change | Effect on results |
+|---|---|---|
+| `run_rq1_benchmark.py` | `--cache-dir`: the folder of saved answers the report reads. The laptop run's answers were in `cache-local-r2c` on Rahul's laptop and are in `cache-local-r2c-laptop` here, so without the option the laptop report counted the Colab run's answers. | None. Rebuilt with the option, both RQ1 reports match the saved ones except the date line (and rounding in about the 17th digit of the CSV numbers, which this machine's maths library gives with or without the change). |
+| `harness/laptop_timing.py` | `--chip`: the chip the answers were saved under (Rahul's laptop: `apple-m5-pro`). If those answers are not in `harness/cache/`, they are unzipped there from `answers/` (a folder Git ignores). | None. Rebuilt on another Mac, `timing.md`, `calls.csv` and `requirements.csv` are byte-for-byte the saved ones. |
