@@ -1,7 +1,7 @@
 # Project flow
 
 Where the project stands, what comes next, and how each step is done.
-Last updated: 9 December 2026 (test slice and laptop timing done; RQ4 error coding next).
+Last updated: 9 December 2026 (test slice, laptop timing and RQ4 error coding done; report next).
 
 ## 1. The pipeline
 
@@ -36,12 +36,13 @@ flowchart LR
 | Freeze of the dev choices | Done 16 Nov, committed before any test call | `harness/FROZEN.md` |
 | Test slice (both models, every configuration, Wilcoxon tests) | Done 19 Nov 21:43 UTC | `harness/runs/*__test/`, `harness/runs/test-comparisons-<model>.json`, `reports/test-timeline.md` |
 | RQ4 laptop timing of RQ2/RQ3 (run on Rahul's MacBook Pro) | Done 9 Dec | `harness/runs/laptop-timing/timing.md` |
-| RQ4 error coding, missing-tag cost, extra RQ3 tests | In progress (9 Dec) | |
+| RQ4 missing-tag cost, extra RQ3 tests | Done 9 Dec | `harness/runs/test-missing-tag.md`, `harness/runs/test-within-prompt.json`, `harness/runs/test-no-claims-keep.json` |
+| RQ4 error coding (100 test errors, two coders, κ = 0.94) | Done 9 Dec | `harness/runs/rq4-errors/` |
 | Final report | Not started | |
 
 Dev results (strict average F1; GPT-4o 0.385): best prompt Qwen `examples` 0.308, Llama `definition+summary` 0.316; verification lowered F1 at every τ. Details: [`reports/progress-report.md`](../reports/progress-report.md), section 3.
 
-Steps 1–5 and 7 below are done. The test slice (step 3) ran with `colab/lissa_pipeline_test.sh`, in four Colab sessions (17–19 Nov). Test results (strict average F1; GPT-4o 0.352 on the same requirements): Qwen `examples` 0.322, Llama `definition+summary` 0.312; verification lowered F1 for both models.
+Steps 1–7 below are done; step 8 (the report) is next. The test slice (step 3) ran with `colab/lissa_pipeline_test.sh`, in four Colab sessions (17–19 Nov). Test results (strict average F1; GPT-4o 0.352 on the same requirements): Qwen `examples` 0.322, Llama `definition+summary` 0.312; verification lowered F1 for both models.
 
 ## 3. What's next, and how
 
@@ -94,7 +95,12 @@ python3 harness/analyze.py --parser strict test harness/runs/baseline__<model>__
 - **Done:** the two runs are compared in `reports/rq1-laptop-vs-colab.md` (`python3 reports/compare_rq1_runs.py`): average F1 within 0.008; 98–99% of candidate pairs shared. This is our measured run-to-run variability across hardware.
 - **In the report:** RQ1 ran on the laptop (Ollama 0.40.14); RQ2/RQ3 ran on Colab (Ollama 0.40.2) with the Colab run's candidate pairs. On the test slice, LiSSA's chain-of-thought prompt with Qwen scores 0.250 in both RQ1 runs and 0.249 as the RQ2/RQ3 baseline.
 
-### Step 6. RQ4, errors (both, by 5 Dec)
+### Step 6. RQ4, errors (done 9 Dec)
+
+- **Done:** codebook frozen after a 20-error pilot on dev (both coders gave the same code to all 20). Then 100 test errors (per model 17 false links kept, 17 removed, 16 correct links lost; seed 5187) were coded independently by coder A and coder B: same code for 95, Cohen's κ = 0.94; the 5 differences were settled with the codebook's rules. All 100 were coded independently instead of 20 together and 80 independently. Who coded each pass must be stated as it was done (`reports/proposal-compliance.md`, section 2.6). Results: `results/README.md`, "RQ4, error types".
+
+The plan, as written before the coding:
+
 
 - **Sample:** from the best test configuration before and after verification, three pools: false links kept, false links removed, correct links lost. About 33 per pool, drawn with a fixed seed. If a pool is small, code all of it and fill from the others (up to 100).
 - **Coding:** start codes: lexical overlap only, interface or helper class, invented identifier, gold-standard gap, input cut short, **missing answer tag**. Code 20 together, then 80 independently. Report Cohen's κ. A first codebook can be drafted from dev errors only.
@@ -127,7 +133,7 @@ The plan, as written before the run:
 | 16 Nov | Freeze dev choices (done) | |
 | 17–19 Nov | Test slice (done 19 Nov) | RQ2–RQ3 by Nov 28 |
 | 20 Nov–9 Dec | Statistics and tables (done 19 Nov); laptop timing sample (done 9 Dec) | |
-| 9–11 Dec | RQ4 error coding, κ, missing-tag cost (about a week later than planned) | Analysis by Dec 5 |
+| 9 Dec | RQ4 error coding, κ, missing-tag cost (done; four days later than planned) | Analysis by Dec 5 |
 | 11–19 Dec | Report writing, code package | Report by mid-December |
 | 21 Dec | Hard deadline (late reports get no credit) | |
 

@@ -1,6 +1,6 @@
 # How the project still matches the proposal
 
-Status: 9 December 2026 (RQ1 final, with two runs; dev passes done and choices frozen; test slice done for both models; laptop timing of RQ2/RQ3 done; RQ4 error coding in progress). Proposal: [`proposal/CSI5187_Proposal_Singh_Rahul.pdf`](../proposal/CSI5187_Proposal_Singh_Rahul.pdf).
+Status: 9 December 2026 (RQ1 final, with two runs; dev passes done and choices frozen; test slice done for both models; laptop timing of RQ2/RQ3 done; RQ4 error coding done). Proposal: [`proposal/CSI5187_Proposal_Singh_Rahul.pdf`](../proposal/CSI5187_Proposal_Singh_Rahul.pdf).
 
 **Short answer:** the research design is the one in the proposal: same RQs, data, models, prompts, slices, metrics and tests.
 What changed is **where** RQ2 and RQ3 run (a rented GPU instead of our laptops). RQ1 ran on a laptop as planned, and once more on the GPU. The method did not change.
@@ -22,10 +22,10 @@ Each change below is stated, explained and backed by a measurement, and the fina
 | On test: each variant, verification and the 2×2 (baseline or best prompt, with or without verification) against the baseline; Wilcoxon signed-rank on per-requirement F1, two-sided, α = 0.05, Holm | Run this way (`harness/analyze.py test`), both models done 19 Nov (`harness/runs/test-comparisons-<model>.json`) | Matches |
 | (not in the proposal's list of tests) | Verification compared within the same prompt (baseline vs baseline + verification; best prompt vs best prompt + verification), as a separate group of 2 tests per model with its own Holm correction (`harness/extra_tests.py within-prompt`). Decided on 9 Dec, after the frozen tests were reported; the frozen tests are unchanged | Addition, completes the 2×2 |
 | (not in the proposal) | Exploratory: links for which the model gave no claims kept instead of removed (`harness/extra_tests.py no-claims-keep`). Descriptive only, no test | Inside RQ3/RQ4, exploratory |
-| RQ4: up to 100 coded errors in three pools, Cohen's κ; runtime and tokens per requirement on a laptop, median and IQR | Errors from the RQ3 test outputs; runtime and tokens on the laptop: LiSSA's own prompts (`rq1-laptop/timing.md`) and every RQ2/RQ3 test configuration on 12 test requirements, run on Rahul's MacBook Pro 8–9 Dec (`harness/runs/laptop-timing/timing.md`) | Runtime matches; error coding in progress |
+| RQ4: up to 100 coded errors in three pools, Cohen's κ; runtime and tokens per requirement on a laptop, median and IQR | 100 errors from the RQ3 test outputs (50 per model: 17 false links kept, 17 false links removed, 16 correct links lost), coded independently by coder A and coder B with a codebook frozen after a 20-error pilot on dev; Cohen's κ = 0.94 (`harness/runs/rq4-errors/test/`). Runtime and tokens on the laptop: LiSSA's own prompts (`rq1-laptop/timing.md`) and every RQ2/RQ3 test configuration on 12 test requirements, run on Rahul's MacBook Pro 8–9 Dec (`harness/runs/laptop-timing/timing.md`) | Runtime matches; error coding done, see 2.6 |
 | Threats to validity following Runeson and Höst [9] | Running list kept; variability is measured (see 2.2) | On track |
 | Experiments on "a 24 GB Apple M5 laptop" / "our two laptops" | RQ1 on Rahul's laptop (the main result), plus a second run on a Google Colab L4 GPU; RQ2–RQ3 on the Colab L4; RQ4 timings on Rahul's laptop | RQ1 matches; RQ2–RQ3 changed hardware, see 2.1 |
-| Milestones: RQ1 by Nov 14, RQ2–RQ3 by Nov 28, analysis by Dec 5, report mid-December | RQ1 on the laptop finished Nov 17 (the Colab run Nov 15); RQ2–RQ3 dev done Nov 16; test done Nov 19; laptop timing Dec 9; RQ4 error coding Dec 9–11 | RQ1 three days late; RQ4 analysis about a week later than Dec 5; report still planned for mid-December |
+| Milestones: RQ1 by Nov 14, RQ2–RQ3 by Nov 28, analysis by Dec 5, report mid-December | RQ1 on the laptop finished Nov 17 (the Colab run Nov 15); RQ2–RQ3 dev done Nov 16; test done Nov 19; laptop timing Dec 9; RQ4 error coding Dec 9 | RQ1 three days late; RQ4 analysis about a week later than Dec 5; report still planned for mid-December |
 
 ## 2. The changes, with reasons
 
@@ -94,6 +94,18 @@ LiSSA's significance runs used five seeds. At temperature 0, the seed made no di
 - **Qwen** leaves out the tag in 46–79% of its answers, and every one of those answers starts with "Yes" or "No", so the tolerant rule reads all of them. Without examples, the tag error costs Qwen 0.10–0.15 average F1 (baseline 0.249 strict vs 0.350 tolerant, about GPT-4o's 0.352). With examples it costs 0.001, because the examples show the tag and Qwen then almost always uses it.
 - **Llama** leaves out the tag in 0–25% of its answers, but none of them starts with "Yes" or "No". Reading the answers showed that Llama almost always writes its decision as a last line `<yes>` or `<no>` instead. We therefore added a second descriptive reading, "start or end", which also takes a yes or no standing alone on the last line. It was added after reading the test answers, so it only describes this error and is never used to choose or test anything. With it, the tag error costs Llama 0.000–0.010 average F1: the links it would add are mostly wrong (for example 28 correct of 157 for the baseline).
 
+### 2.6 RQ4 error coding: how it was done
+
+**Planned:** both authors code a stratified sample of up to 100 errors (false link kept, false link removed, correct link lost), 20 together and 80 independently, and report Cohen's κ.
+
+**Done:**
+- A pilot of 20 **dev-slice** errors was coded by both coders independently (same code for all 20). The doubts noted on the pilot became rules in codebook version 2, which was frozen before any test error was coded (`harness/runs/rq4-errors/codebook.md`, `pilot-dev/`).
+- All 100 **test** errors (50 per model, drawn at random with seed 5187) were then coded independently by both coders, instead of 20 together and 80 independently. κ therefore covers all 100: 0.94 (`test/agreement.md`).
+- The two coding passes are recorded as **coder A** and **coder B**. The report must say who did each pass exactly as it was done.
+- Coder B's short summary notes named codes for 20 errors before coder A coded them. This is recorded (`test/notes-seen-first.txt`), and κ without those 20 is also 0.94.
+- The 5 differences were settled with the codebook rule on "the same object" (`test/coder-b-notes.md`, `test/labels-final.csv`).
+- The proposal's start codes map onto the codebook: word overlap only → A4; helper class → A1 (an interface of an application object is A2 or A3, never A1); gold-standard gap → A2. Invented identifiers are rare (at most 0.5% of claims, `test/names.md`); most failed name checks cite real local variables or expressions (B2). Input cut short cannot occur in the sample: a cut answer has no tag and is never an accepted link (counted for all answers in `harness/runs/test-missing-tag.md`).
+
 ## 3. Wording for the final report
 
 **Setup:**
@@ -110,6 +122,6 @@ LiSSA's significance runs used five seeds. At temperature 0, the seed made no di
 1. **RQ4 timing sample on Rahul's laptop** for the RQ2/RQ3 configurations: done 9 Dec (`harness/runs/laptop-timing/timing.md`).
 2. **Freeze before test:** done 16 Nov, before any test-slice call ([`harness/FROZEN.md`](../harness/FROZEN.md)).
 3. **Run the test slice once**, with every variant, verification and the 2×2, and the Wilcoxon tests as planned: done 19 Nov for both models.
-4. **Teamwork as planned:** Rahul leads the evaluation scripts, statistics, laptop runs and the threats section; both code the RQ4 errors independently.
+4. **Teamwork as planned:** Rahul leads the evaluation scripts, statistics, laptop runs and the threats section. The RQ4 coding is recorded as coder A and coder B (see 2.6); the report must state who coded as it was done.
 5. **Score every RQ1–RQ3 result with LiSSA's strict rule**; use tolerant scores only in the RQ4 error analysis.
 6. **State all changes** in sections 2.1–2.5 in the report.

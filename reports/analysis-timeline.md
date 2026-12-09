@@ -176,3 +176,28 @@ The pilot only shapes the codebook; its counts are not RQ4 results (the dev slic
 - Agreement is almost perfect (κ above 0.8). Leaving out the 20 errors whose notes coder A saw first does not change κ (0.94 both ways), so those notes did not drive the agreement.
 - Where both coders were `sure` (72 errors), they gave the same code every time. All 5 differences involve at least one `unsure` code, and all are on question A, between neighbouring codes: same object (A3) against no real connection (A4) four times, and A3 against probably a missing gold link (A2) once.
 - Question B needs almost no judgement in this sample: in 28 of 32 lost links most claims failed the name check, which is read straight from the verdict.
+
+## 2026-12-09: RQ4, final codes and what they show
+
+**What was done**
+- The 5 differences were settled with the codebook rule that "the same object" means the object of the requirement's main action: 3 in coder B's favour (QW-K01, QW-K09, QW-R02 → A4), 2 in coder A's (QW-K17 → A3, LL-R12 → A4). Reasons per error: `harness/runs/rq4-errors/test/coder-b-notes.md`; final code per error: `labels-final.csv`.
+- `python3 harness/error_sample.py results --out harness/runs/rq4-errors/test` counts the final codes (`results.md`).
+
+**Final codes** (Qwen / Llama; 16–17 errors per model and group)
+
+| Code | False link kept | False link removed | Correct link lost |
+|---|---|---|---|
+| A4, no real connection | 3 / 9 | 6 / 6 | |
+| A3, same object, other feature | 6 / 5 | 5 / 5 | |
+| A2, probably a missing gold link | 7 / 2 | 2 / 1 | |
+| A1, infrastructure or test code | 1 / 1 | 4 / 5 | |
+| B2, cited something that is not a declared name | | | 12 / 16 |
+| B1, no claims | | | 3 / 0 |
+| B4, claim says more than the code shows | | | 1 / 0 |
+
+**What it shows**
+- Correct links are lost at the name check (no LLM), not at the LLM check: 28 of 32. The cited names are mostly real local variables or expressions; invented names are at most 0.5% of all claims (`names.md`). A looser name check (also accepting names used inside the file) is the obvious change to try; whether the LLM check would then support those claims is untested.
+- Qwen's kept false links are mostly near misses (13 of 17 are A2 or A3). Llama's are mostly links with no real connection (9 of 17 are A4): its claims state true but unrelated facts about the file, which the LLM check supports (e.g. LL-K04, all 5 claims supported).
+- Verification removes general code more than it keeps it (A1: 9 removed, 2 kept), and keeps probable gold gaps more than it removes them (A2: 9 kept, 3 removed).
+- 12 of 68 false links are probably missing gold links (both coders sure for 5), so part of the measured precision loss is not a real error.
+- The proposal's start codes map onto the codebook (word overlap → A4, helper class → A1, gold gap → A2); invented identifiers are rare and input cut short cannot reach the sample. A3 and B2 are new codes.

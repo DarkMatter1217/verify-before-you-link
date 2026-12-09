@@ -326,7 +326,9 @@ def cmd_results(args):
     with open(out / "sample.csv", newline="", encoding="utf-8") as file:
         items = list(csv.DictReader(file))
     lines = ["# RQ4 error codes: final counts", "",
-             "Final code per error after the two coders compared their codes (labels-final.csv).", ""]
+             "Final code per error after the two coders compared their codes (labels-final.csv).",
+             "Each model gave the same number of errors per group to the sample, although its groups differ in size "
+             "(sample-info.json); the All column therefore weighs both models equally.", ""]
     for _, group in GROUPS:
         subset = [i for i in items if i["group"] == group]
         codes = collections.Counter(final[i["item"]]["code"] for i in subset)

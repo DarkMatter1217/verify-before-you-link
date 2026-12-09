@@ -1,7 +1,7 @@
 # Results: where they are
 
 The results stay where the code writes them, so every script works on them in place. This page is the index.
-State: 9 December 2026. RQ1 is final (two runs). RQ2/RQ3 are complete on the dev and test slices for both models. The laptop timing of RQ2/RQ3 (for RQ4) is in.
+State: 9 December 2026. RQ1 is final (two runs). RQ2/RQ3 are complete on the dev and test slices for both models. The laptop timing of RQ2/RQ3 (for RQ4) is in. The RQ4 error coding is done (agreement between the two coders: Cohen's κ = 0.94).
 
 **RQ1 has two runs.** The main result is the run on Rahul's laptop (MacBook Pro, M5 Pro, 24 GB; Ollama 0.40.14), as the proposal planned. The second run, on a Colab L4 GPU (Ollama 0.40.2), shows how much a repeat run differs; RQ2 and RQ3 use its candidate pairs. The two runs agree to within 0.008 average F1: [`reports/rq1-laptop-vs-colab.md`](../reports/rq1-laptop-vs-colab.md).
 
@@ -23,6 +23,7 @@ State: 9 December 2026. RQ1 is final (two runs). RQ2/RQ3 are complete on the dev
 | RQ2/RQ3 saved answers (every prompt's answer, with timing and token counts) | `harness/cache/<model>__colab-l4.jsonl` |
 | RQ2/RQ3 time per requirement on a laptop (for RQ4): run on Rahul's MacBook Pro (M5 Pro, 24 GB; Ollama 0.40.14), 8–9 Dec, every test configuration on 12 test requirements | [`harness/runs/laptop-timing/timing.md`](../harness/runs/laptop-timing/timing.md); per call and per requirement in `calls.csv` and `requirements.csv`; saved answers in `answers/`; script `harness/laptop_timing.py` |
 | RQ3 extra tests (verification within the same prompt; links without claims) and RQ4 missing-tag cost | `harness/runs/test-within-prompt.json`, `harness/runs/test-no-claims-keep.json`, [`harness/runs/test-missing-tag.md`](../harness/runs/test-missing-tag.md); stages in [`reports/analysis-timeline.md`](../reports/analysis-timeline.md) |
+| RQ4 error types: codebook, 20-error pilot on dev, 100 test errors coded by two coders, agreement, final codes | [`harness/runs/rq4-errors/codebook.md`](../harness/runs/rq4-errors/codebook.md), `harness/runs/rq4-errors/pilot-dev/`, [`.../test/agreement.md`](../harness/runs/rq4-errors/test/agreement.md), [`.../test/results.md`](../harness/runs/rq4-errors/test/results.md), [`.../test/coder-b-notes.md`](../harness/runs/rq4-errors/test/coder-b-notes.md), [`.../test/names.md`](../harness/runs/rq4-errors/test/names.md); script `harness/error_sample.py` |
 | GPT-4o results used for comparison (LiSSA's own) | `LiSSA-RATLR-V2/lissa/results-r2c/`, `Evaluation-Req2Code.xlsx` |
 
 Each run folder has `metrics.md` (readable tables), `metrics.json`, `decisions.csv` (one row per candidate pair, with the model's answer) and `run.json` (model digest, settings, file hashes, time).
@@ -100,9 +101,35 @@ Every other prompt, the time per call, the tokens and the per-project times are 
 
 Qwen's answers without the tag all start with "Yes" or "No" (the tolerant rule reads them). Llama's put the decision on the last line as `<yes>` or `<no>` (the "start or end" reading). The tag error costs Qwen 0.10–0.15 F1 without examples, and Llama at most 0.010.
 
+**RQ4, error types** (test slice; best prompt with verification, τ = 0.2: Qwen `examples`, Llama `definition+summary`). For each model, 50 errors were drawn at random (seed 5187): 17 false links kept by verification, 17 false links removed by it, 16 correct links lost by it. Two coders coded all 100 independently with a codebook frozen after a 20-error pilot on dev. They gave the same code to 95 of 100 errors: Cohen's κ = 0.94 (false links 0.90, correct links lost 1.00; [`agreement.md`](../harness/runs/rq4-errors/test/agreement.md)). The 5 differences were settled with the codebook's rules ([`coder-b-notes.md`](../harness/runs/rq4-errors/test/coder-b-notes.md)). Final codes, Qwen / Llama, 16–17 errors per model and group ([`results.md`](../harness/runs/rq4-errors/test/results.md)):
+
+| Code | What it means | False link kept | False link removed |
+|---|---|---|---|
+| A4, no link | the file neither works on the requirement's object nor carries out its action; shared words or a guess | 3 / 9 | 6 / 6 |
+| A3, same object | the file works on the requirement's object or holds its data, but does not carry out its main action | 6 / 5 | 5 / 5 |
+| A2, gold-standard gap | the file carries out the requirement's main action on its object, yet is not a gold link | 7 / 2 | 2 / 1 |
+| A1, general code | code not about any object of the application: a test, helper, base class, constants, configuration | 1 / 1 | 4 / 5 |
+
+| Code (correct links lost) | What it means | Qwen | Llama |
+|---|---|---|---|
+| B2, not a name | most claims cite something not declared in the file (a local variable, an expression, another class's name), so the name check (no LLM) rejects them | 12 | 16 |
+| B1, no claims | the model returned no claims, or no valid JSON | 3 | 0 |
+| B4, claims too strong | the claims say more than the code shows | 1 | 0 |
+
+What this shows:
+
+- **Correct links are lost at the name check, not at the LLM check.** 28 of 32 lost links fail because their claims cite names that are not declared in the file. The model hardly invents names: at most 0.5% of all claims cite a name found nowhere in the project ([`names.md`](../harness/runs/rq4-errors/test/names.md)); most failing claims cite real local variables or expressions. No lost link was mainly caused by a claim about the wrong code (B3) or by a too-strict LLM check (B5).
+- **The two models' kept false links differ.** Qwen's are mostly near misses: 13 of 17 work on the requirement's object (A3) or carry out its main action (A2). Llama's are mostly links with no real connection (9 of 17, A4): its claims state true but unrelated facts about the file, and the LLM check supports them (e.g. LL-K04, a health-record data class kept for a requirement about logging each access, with all 5 claims supported).
+- **Verification removes general code more than it keeps it** (A1: 9 removed, 2 kept) and keeps probable gold-standard gaps more than it removes them (A2: 9 kept, 3 removed).
+- **Probable gold-standard gaps:** 12 of 68 false links (both coders sure for 5), so part of the measured precision loss is not a real error.
+- The proposal's start codes map onto the codebook: word overlap only → A4; helper class → A1 (an interface of an application object is A2 or A3, never A1); gold-standard gap → A2; invented identifier → rare (above); input cut short → not in the sample, because a cut answer has no tag and is never an accepted link. A3 and B2 are new.
+- The shares are rough: 16–17 errors per model and group. The sample takes the same number from each model, although Llama's groups are larger (`sample-info.json`).
+
 ## Recomputing a table
 
 ```bash
 python3 harness/analyze.py --parser strict table harness/runs/baseline__qwen2.5-coder-14b__colab-l4__dev
 python3 harness/evaluate.py --slice dev --links SMOS=<traceLinks-SMOS…csv> eTour_en=<…> iTrust=<…>
+python3 harness/error_sample.py agree --out harness/runs/rq4-errors/test    # RQ4 agreement (κ)
+python3 harness/error_sample.py results --out harness/runs/rq4-errors/test  # RQ4 final code counts
 ```
