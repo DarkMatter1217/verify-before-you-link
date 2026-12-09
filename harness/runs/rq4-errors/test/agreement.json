@@ -1,0 +1,44 @@
+{
+ "All errors": {
+  "n": 100,
+  "observed": 0.95,
+  "expected": 0.2058,
+  "kappa": 0.9370435658524301
+ },
+ "False links (groups K and R)": {
+  "n": 68,
+  "observed": 0.9264705882352942,
+  "expected": 0.27335640138408307,
+  "kappa": 0.8988095238095238
+ },
+ "Correct links lost (group L)": {
+  "n": 32,
+  "observed": 1.0,
+  "expected": 0.775390625,
+  "kappa": 1.0
+ },
+ "Correct links lost, without those with no claims": {
+  "n": 29,
+  "observed": 1.0,
+  "expected": 0.9334126040428062,
+  "kappa": 1.0
+ },
+ "Model qwen2.5-coder-14b": {
+  "n": 50,
+  "observed": 0.92,
+  "expected": 0.1852,
+  "kappa": 0.9018163966617575
+ },
+ "Model llama3.1-8b": {
+  "n": 50,
+  "observed": 0.98,
+  "expected": 0.2484,
+  "kappa": 0.9733901011176157
+ },
+ "All errors, without the 20 whose coder B notes coder A read first": {
+  "n": 80,
+  "observed": 0.95,
+  "expected": 0.2021875,
+  "kappa": 0.9373286329808068
+ }
+}

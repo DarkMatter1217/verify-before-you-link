@@ -288,6 +288,11 @@ def cmd_agree(args):
                ("Correct links lost, without those with no claims",
                 [i for i in items if question[i["group"]] == "lost" and i["claims"] != "0"])]
     subsets += [(f"Model {m}", [i for i in items if i["model"] == m]) for m in BEST]
+    seen_first = out / "notes-seen-first.txt"  # errors whose coder B notes coder A read before coding them
+    if seen_first.exists():
+        seen = set(seen_first.read_text(encoding="utf-8").split()) & {i["item"] for i in items}
+        subsets.append((f"All errors, without the {len(seen)} whose coder B notes coder A read first",
+                        [i for i in items if i["item"] not in seen]))
     result = {}
     for name, subset in subsets:
         pairs = [(a[i["item"]]["code"], b[i["item"]]["code"]) for i in subset]
@@ -295,6 +300,10 @@ def cmd_agree(args):
         result[name] = {"n": len(pairs), "observed": observed, "expected": expected, "kappa": k}
         shown = f"{k:.2f}" if k is not None else "not defined (both coders used one code only)"
         lines.append(f"| {name} | {len(pairs)} | {observed:.0%} | {expected:.0%} | {shown} |")
+    if seen_first.exists():
+        lines += ["", f"Coder A never opened coder B's label files before finishing, but did read coder B's short "
+                  f"summary notes, which named codes for {len(seen)} errors not yet coded by coder A "
+                  f"(listed in {seen_first.name}). The last row leaves those errors out."]
     lines += ["", "## Codes that differ", "", "| Item | Group | Coder A | Coder B |", "|---|---|---|---|"]
     for i in items:
         if a[i["item"]]["code"] != b[i["item"]]["code"]:

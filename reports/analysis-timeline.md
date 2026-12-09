@@ -152,3 +152,27 @@ For the verification runs, the links these readings would add were never verifie
 | B: why verification removed a correct link (6 errors) | cited something that is not a declared name 5, no claims 1 |
 
 The pilot only shapes the codebook; its counts are not RQ4 results (the dev slice was used to make choices).
+
+## 2026-12-09: RQ4, test errors coded by both coders; agreement
+
+**What was done**
+- Coder A and coder B each coded all 100 test errors (50 per model) with the frozen codebook version 2: one main code, a one-sentence reason and `sure` or `unsure` per error.
+- Coder B worked in four parts of 25 errors, each from the codebook and that part's evidence sheets only, and never saw coder A's codes. Coder A finished and saved all 100 codes before opening coder B's label files.
+- One exception, kept in the record: coder B's short summary notes, which named codes for 20 errors coder A had not coded yet, reached coder A before coder A coded them. They are listed in `harness/runs/rq4-errors/test/notes-seen-first.txt`, and agreement is reported with and without them.
+- `harness/error_sample.py agree` now adds that row when `notes-seen-first.txt` exists. The pilot's agreement file comes out unchanged.
+
+**Agreement** (`harness/runs/rq4-errors/test/agreement.md`)
+
+| Errors | n | Same code | Cohen's κ |
+|---|---|---|---|
+| All | 100 | 95% | 0.94 |
+| False links (question A) | 68 | 93% | 0.90 |
+| Correct links lost (question B) | 32 | 100% | 1.00 |
+| Qwen | 50 | 92% | 0.90 |
+| Llama | 50 | 98% | 0.97 |
+| All, without the 20 whose notes coder A read first | 80 | 95% | 0.94 |
+
+**What it shows**
+- Agreement is almost perfect (κ above 0.8). Leaving out the 20 errors whose notes coder A saw first does not change κ (0.94 both ways), so those notes did not drive the agreement.
+- Where both coders were `sure` (72 errors), they gave the same code every time. All 5 differences involve at least one `unsure` code, and all are on question A, between neighbouring codes: same object (A3) against no real connection (A4) four times, and A3 against probably a missing gold link (A2) once.
+- Question B needs almost no judgement in this sample: in 28 of 32 lost links most claims failed the name check, which is read straight from the verdict.
