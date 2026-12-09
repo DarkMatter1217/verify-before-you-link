@@ -135,3 +135,20 @@ For the verification runs, the links these readings would add were never verifie
 **What it shows**
 - The proposal expected "invented identifiers". They are rare (at most 0.5% of claims). The models cite real code, but often not a declared class, method or field: 24–44% of all claims fail the name check because they cite a local variable, a parameter or a whole expression (for example `mR.insertJustify(justify, absence)`). Llama also cites an empty name in 1–2% of claims.
 - 4–8% of claims cite a class name, and the checker is then shown only that class's constructor (the code looks up methods and constructors of that name before the class itself). Of these claims, 23–25% are supported for Qwen and 54–62% for Llama.
+
+## 2026-12-09: RQ4, pilot coded by both coders; codebook frozen (version 2)
+
+**What was done**
+- Coder A and coder B each coded the 20 pilot errors (dev slice) with codebook version 1. Coder B worked only from the codebook and the evidence sheets and never saw coder A's codes.
+- Agreement: the same main code for all 20 errors; Cohen's κ = 1.00 (`harness/runs/rq4-errors/pilot-dev/agreement.md`).
+- Coder B noted 8 places where the codebook left room for doubt (`pilot-dev/coder-b-notes.md`), for example whether a data-access class used by many features counts as infrastructure, and whether to judge the file or the model's stated reason. Each became a rule in **codebook version 2**. No code was added, removed or renamed.
+- Version 2 is frozen with this commit, before any test error is coded.
+
+**Pilot codes** (both coders)
+
+| Question | Codes |
+|---|---|
+| A: why the model accepted a false link (14 errors) | probably a missing gold link 7, infrastructure or test code 3, same object but another feature 2, no real connection 2 |
+| B: why verification removed a correct link (6 errors) | cited something that is not a declared name 5, no claims 1 |
+
+The pilot only shapes the codebook; its counts are not RQ4 results (the dev slice was used to make choices).

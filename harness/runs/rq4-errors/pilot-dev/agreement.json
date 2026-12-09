@@ -1,0 +1,38 @@
+{
+ "All errors": {
+  "n": 20,
+  "observed": 1.0,
+  "expected": 0.23,
+  "kappa": 1.0
+ },
+ "False links (groups K and R)": {
+  "n": 14,
+  "observed": 1.0,
+  "expected": 0.336734693877551,
+  "kappa": 1.0
+ },
+ "Correct links lost (group L)": {
+  "n": 6,
+  "observed": 1.0,
+  "expected": 0.7222222222222222,
+  "kappa": 1.0
+ },
+ "Correct links lost, without those with no claims": {
+  "n": 5,
+  "observed": 1.0,
+  "expected": 1.0,
+  "kappa": null
+ },
+ "Model qwen2.5-coder-14b": {
+  "n": 10,
+  "observed": 1.0,
+  "expected": 0.34,
+  "kappa": 1.0
+ },
+ "Model llama3.1-8b": {
+  "n": 10,
+  "observed": 1.0,
+  "expected": 0.22,
+  "kappa": 1.0
+ }
+}

@@ -267,7 +267,7 @@ def kappa(pairs):
     count_a = collections.Counter(a for a, _ in pairs)
     count_b = collections.Counter(b for _, b in pairs)
     expected = sum(count_a[c] * count_b[c] for c in set(count_a) | set(count_b)) / (n * n)
-    return observed, expected, (observed - expected) / (1 - expected) if expected < 1 else 1.0
+    return observed, expected, (observed - expected) / (1 - expected) if expected < 1 else None  # one code only
 
 
 def cmd_agree(args):
@@ -293,7 +293,8 @@ def cmd_agree(args):
         pairs = [(a[i["item"]]["code"], b[i["item"]]["code"]) for i in subset]
         observed, expected, k = kappa(pairs)
         result[name] = {"n": len(pairs), "observed": observed, "expected": expected, "kappa": k}
-        lines.append(f"| {name} | {len(pairs)} | {observed:.0%} | {expected:.0%} | {k:.2f} |")
+        shown = f"{k:.2f}" if k is not None else "not defined (both coders used one code only)"
+        lines.append(f"| {name} | {len(pairs)} | {observed:.0%} | {expected:.0%} | {shown} |")
     lines += ["", "## Codes that differ", "", "| Item | Group | Coder A | Coder B |", "|---|---|---|---|"]
     for i in items:
         if a[i["item"]]["code"] != b[i["item"]]["code"]:
