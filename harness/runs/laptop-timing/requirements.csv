@@ -1,0 +1,181 @@
+model,configuration,project,requirement,complete,calls,classification_seconds,verification_seconds,total_seconds,links_verified,verification_calls,prompt_tokens,answer_tokens
+qwen2.5-coder:14b,baseline,SMOS,SMOS1.txt,True,20,79.723,0.0,79.723,0,0,21879,1441
+qwen2.5-coder:14b,baseline,SMOS,SMOS10.txt,True,20,84.928,0.0,84.928,0,0,24967,1449
+qwen2.5-coder:14b,baseline,SMOS,SMOS11.txt,True,20,114.391,0.0,114.391,0,0,32286,1740
+qwen2.5-coder:14b,baseline,SMOS,SMOS14.txt,True,20,84.411,0.0,84.411,0,0,25404,1312
+qwen2.5-coder:14b,baseline,eTour_en,UC1.txt,True,20,130.094,0.0,130.094,0,0,39185,1582
+qwen2.5-coder:14b,baseline,eTour_en,UC10.txt,True,20,134.904,0.0,134.904,0,0,32098,2179
+qwen2.5-coder:14b,baseline,eTour_en,UC11.txt,True,20,113.511,0.0,113.511,0,0,30487,1664
+qwen2.5-coder:14b,baseline,eTour_en,UC14.txt,True,20,129.274,0.0,129.274,0,0,29898,1876
+qwen2.5-coder:14b,baseline,iTrust,UC10E1.txt,True,20,124.843,0.0,124.843,0,0,32493,1595
+qwen2.5-coder:14b,baseline,iTrust,UC10E2.txt,True,20,88.351,0.0,88.351,0,0,17369,1685
+qwen2.5-coder:14b,baseline,iTrust,UC10S2.txt,True,20,94.629,0.0,94.629,0,0,23412,1577
+qwen2.5-coder:14b,baseline,iTrust,UC11E1.txt,True,20,139.069,0.0,139.069,0,0,38536,1738
+qwen2.5-coder:14b,baseline + verification,SMOS,SMOS1.txt,True,21,79.723,1.367,81.09,1,1,22438,1449
+qwen2.5-coder:14b,baseline + verification,SMOS,SMOS10.txt,True,23,84.928,11.777,96.706,2,3,27243,1672
+qwen2.5-coder:14b,baseline + verification,SMOS,SMOS11.txt,True,33,114.391,72.556,186.947,6,13,47056,3133
+qwen2.5-coder:14b,baseline + verification,SMOS,SMOS14.txt,True,26,84.411,21.467,105.878,1,6,27197,1868
+qwen2.5-coder:14b,baseline + verification,eTour_en,UC1.txt,True,32,130.094,41.931,172.024,2,12,43786,2607
+qwen2.5-coder:14b,baseline + verification,eTour_en,UC10.txt,True,46,134.904,126.155,261.059,5,26,47529,5020
+qwen2.5-coder:14b,baseline + verification,eTour_en,UC11.txt,True,26,113.511,22.243,135.754,1,6,32278,2251
+qwen2.5-coder:14b,baseline + verification,eTour_en,UC14.txt,True,45,129.274,95.321,224.595,5,25,44757,4010
+qwen2.5-coder:14b,baseline + verification,iTrust,UC10E1.txt,True,28,124.843,30.094,154.937,2,8,36220,2273
+qwen2.5-coder:14b,baseline + verification,iTrust,UC10E2.txt,True,20,88.351,0.0,88.351,0,0,17369,1685
+qwen2.5-coder:14b,baseline + verification,iTrust,UC10S2.txt,True,32,94.629,37.197,131.827,2,12,26709,2525
+qwen2.5-coder:14b,baseline + verification,iTrust,UC11E1.txt,True,26,139.069,29.925,168.993,2,6,42868,2417
+qwen2.5-coder:14b,definition,SMOS,SMOS1.txt,True,20,103.423,0.0,103.423,0,0,23459,1993
+qwen2.5-coder:14b,definition,SMOS,SMOS10.txt,True,20,97.229,0.0,97.229,0,0,26547,1557
+qwen2.5-coder:14b,definition,SMOS,SMOS11.txt,True,20,111.633,0.0,111.633,0,0,33866,1627
+qwen2.5-coder:14b,definition,SMOS,SMOS14.txt,True,20,104.313,0.0,104.313,0,0,26984,1665
+qwen2.5-coder:14b,definition,eTour_en,UC1.txt,True,20,129.367,0.0,129.367,0,0,40765,1599
+qwen2.5-coder:14b,definition,eTour_en,UC10.txt,True,20,127.386,0.0,127.386,0,0,33678,1895
+qwen2.5-coder:14b,definition,eTour_en,UC11.txt,True,20,122.556,0.0,122.556,0,0,32067,1842
+qwen2.5-coder:14b,definition,eTour_en,UC14.txt,True,20,127.124,0.0,127.124,0,0,31478,1833
+qwen2.5-coder:14b,definition,iTrust,UC10E1.txt,True,20,145.957,0.0,145.957,0,0,34073,2379
+qwen2.5-coder:14b,definition,iTrust,UC10E2.txt,True,20,111.128,0.0,111.128,0,0,18949,2291
+qwen2.5-coder:14b,definition,iTrust,UC10S2.txt,True,20,99.269,0.0,99.269,0,0,24992,1679
+qwen2.5-coder:14b,definition,iTrust,UC11E1.txt,True,20,153.095,0.0,153.095,0,0,40116,2052
+qwen2.5-coder:14b,summary,SMOS,SMOS1.txt,True,20,91.027,0.0,91.027,0,0,24222,1389
+qwen2.5-coder:14b,summary,SMOS,SMOS10.txt,True,20,99.108,0.0,99.108,0,0,27838,1446
+qwen2.5-coder:14b,summary,SMOS,SMOS11.txt,True,20,133.029,0.0,133.029,0,0,36048,1985
+qwen2.5-coder:14b,summary,SMOS,SMOS14.txt,True,20,99.105,0.0,99.105,0,0,28838,1320
+qwen2.5-coder:14b,summary,eTour_en,UC1.txt,True,20,153.485,0.0,153.485,0,0,45874,1776
+qwen2.5-coder:14b,summary,eTour_en,UC10.txt,True,20,158.414,0.0,158.414,0,0,37532,2413
+qwen2.5-coder:14b,summary,eTour_en,UC11.txt,True,20,135.199,0.0,135.199,0,0,35615,1918
+qwen2.5-coder:14b,summary,eTour_en,UC14.txt,True,20,151.574,0.0,151.574,0,0,35987,2339
+qwen2.5-coder:14b,summary,iTrust,UC10E1.txt,True,20,131.572,0.0,131.572,0,0,38350,1545
+qwen2.5-coder:14b,summary,iTrust,UC10E2.txt,True,20,102.985,0.0,102.985,0,0,21670,1845
+qwen2.5-coder:14b,summary,iTrust,UC10S2.txt,True,20,115.13,0.0,115.13,0,0,28558,1731
+qwen2.5-coder:14b,summary,iTrust,UC11E1.txt,True,20,146.902,0.0,146.902,0,0,44498,1710
+qwen2.5-coder:14b,project,SMOS,SMOS1.txt,True,20,74.865,0.0,74.865,0,0,23219,1150
+qwen2.5-coder:14b,project,SMOS,SMOS10.txt,True,20,93.374,0.0,93.374,0,0,26307,1458
+qwen2.5-coder:14b,project,SMOS,SMOS11.txt,True,20,110.707,0.0,110.707,0,0,33626,1648
+qwen2.5-coder:14b,project,SMOS,SMOS14.txt,True,20,96.79,0.0,96.79,0,0,26744,1493
+qwen2.5-coder:14b,project,eTour_en,UC1.txt,True,20,115.06,0.0,115.06,0,0,40525,1146
+qwen2.5-coder:14b,project,eTour_en,UC10.txt,True,20,133.477,0.0,133.477,0,0,33438,2096
+qwen2.5-coder:14b,project,eTour_en,UC11.txt,True,20,120.599,0.0,120.599,0,0,31827,1777
+qwen2.5-coder:14b,project,eTour_en,UC14.txt,True,20,119.515,0.0,119.515,0,0,31238,1610
+qwen2.5-coder:14b,project,iTrust,UC10E1.txt,True,20,133.904,0.0,133.904,0,0,33693,1801
+qwen2.5-coder:14b,project,iTrust,UC10E2.txt,True,20,90.453,0.0,90.453,0,0,18569,1678
+qwen2.5-coder:14b,project,iTrust,UC10S2.txt,True,20,106.273,0.0,106.273,0,0,24612,1617
+qwen2.5-coder:14b,project,iTrust,UC11E1.txt,True,20,167.282,0.0,167.282,0,0,39736,2055
+qwen2.5-coder:14b,examples,SMOS,SMOS1.txt,True,20,105.359,0.0,105.359,0,0,37299,1768
+qwen2.5-coder:14b,examples,SMOS,SMOS10.txt,True,20,101.752,0.0,101.752,0,0,40387,1549
+qwen2.5-coder:14b,examples,SMOS,SMOS11.txt,True,20,140.949,0.0,140.949,0,0,47706,2012
+qwen2.5-coder:14b,examples,SMOS,SMOS14.txt,True,20,117.307,0.0,117.307,0,0,40824,1873
+qwen2.5-coder:14b,examples,eTour_en,UC1.txt,True,20,150.417,0.0,150.417,0,0,60025,1576
+qwen2.5-coder:14b,examples,eTour_en,UC10.txt,True,20,145.112,0.0,145.112,0,0,52938,1877
+qwen2.5-coder:14b,examples,eTour_en,UC11.txt,True,20,120.839,0.0,120.839,0,0,51327,1744
+qwen2.5-coder:14b,examples,eTour_en,UC14.txt,True,20,114.546,0.0,114.546,0,0,50738,1584
+qwen2.5-coder:14b,examples,iTrust,UC10E1.txt,True,20,160.439,0.0,160.439,0,0,51513,2345
+qwen2.5-coder:14b,examples,iTrust,UC10E2.txt,True,20,122.474,0.0,122.474,0,0,36389,2564
+qwen2.5-coder:14b,examples,iTrust,UC10S2.txt,True,20,121.74,0.0,121.74,0,0,42432,2181
+qwen2.5-coder:14b,examples,iTrust,UC11E1.txt,True,20,174.221,0.0,174.221,0,0,57556,2424
+qwen2.5-coder:14b,examples + verification,SMOS,SMOS1.txt,True,28,105.359,31.87,137.23,2,8,40812,2511
+qwen2.5-coder:14b,examples + verification,SMOS,SMOS10.txt,True,24,101.752,20.591,122.343,3,4,44327,1945
+qwen2.5-coder:14b,examples + verification,SMOS,SMOS11.txt,True,30,140.949,61.16,202.109,3,10,59652,3164
+qwen2.5-coder:14b,examples + verification,SMOS,SMOS14.txt,True,28,117.307,45.147,162.454,2,8,50204,2748
+qwen2.5-coder:14b,examples + verification,eTour_en,UC1.txt,True,43,150.417,97.414,247.831,4,23,75808,3655
+qwen2.5-coder:14b,examples + verification,eTour_en,UC10.txt,True,20,145.112,0.0,145.112,0,0,52938,1877
+qwen2.5-coder:14b,examples + verification,eTour_en,UC11.txt,True,26,120.839,22.243,143.082,1,6,53118,2331
+qwen2.5-coder:14b,examples + verification,eTour_en,UC14.txt,True,26,114.546,26.783,141.329,1,6,53888,2227
+qwen2.5-coder:14b,examples + verification,iTrust,UC10E1.txt,True,20,160.439,0.0,160.439,0,0,51513,2345
+qwen2.5-coder:14b,examples + verification,iTrust,UC10E2.txt,True,21,122.474,1.517,123.991,1,1,37075,2572
+qwen2.5-coder:14b,examples + verification,iTrust,UC10S2.txt,True,22,121.74,7.383,129.123,2,2,46447,2197
+qwen2.5-coder:14b,examples + verification,iTrust,UC11E1.txt,True,30,174.221,38.037,212.258,2,10,62445,3312
+llama3.1:8b,baseline,SMOS,SMOS1.txt,True,20,166.276,0.0,166.276,0,0,21715,7893
+llama3.1:8b,baseline,SMOS,SMOS10.txt,True,20,83.723,0.0,83.723,0,0,24779,3384
+llama3.1:8b,baseline,SMOS,SMOS11.txt,True,20,177.872,0.0,177.872,0,0,32063,7644
+llama3.1:8b,baseline,SMOS,SMOS14.txt,True,20,181.584,0.0,181.584,0,0,25149,8285
+llama3.1:8b,baseline,eTour_en,UC1.txt,True,20,116.536,0.0,116.536,0,0,38847,4108
+llama3.1:8b,baseline,eTour_en,UC10.txt,True,20,97.78,0.0,97.78,0,0,32098,3591
+llama3.1:8b,baseline,eTour_en,UC11.txt,True,20,187.32,0.0,187.32,0,0,30214,7981
+llama3.1:8b,baseline,eTour_en,UC14.txt,True,20,180.118,0.0,180.118,0,0,29742,7493
+llama3.1:8b,baseline,iTrust,UC10E1.txt,True,20,85.618,0.0,85.618,0,0,32356,2677
+llama3.1:8b,baseline,iTrust,UC10E2.txt,True,20,161.76,0.0,161.76,0,0,17388,7271
+llama3.1:8b,baseline,iTrust,UC10S2.txt,True,20,93.643,0.0,93.643,0,0,22967,3732
+llama3.1:8b,baseline,iTrust,UC11E1.txt,True,20,111.031,0.0,111.031,0,0,37963,3669
+llama3.1:8b,baseline + verification,SMOS,SMOS1.txt,True,54,166.276,102.142,268.418,19,34,47073,11929
+llama3.1:8b,baseline + verification,SMOS,SMOS10.txt,True,69,83.723,126.819,210.542,18,49,60170,8192
+llama3.1:8b,baseline + verification,SMOS,SMOS11.txt,True,75,177.872,140.302,318.175,19,55,75154,12703
+llama3.1:8b,baseline + verification,SMOS,SMOS14.txt,True,67,181.584,112.211,293.795,17,47,54956,12701
+llama3.1:8b,baseline + verification,eTour_en,UC1.txt,True,94,116.536,158.776,275.312,17,74,83675,9867
+llama3.1:8b,baseline + verification,eTour_en,UC10.txt,True,98,97.78,167.894,265.674,18,78,79748,9715
+llama3.1:8b,baseline + verification,eTour_en,UC11.txt,True,79,187.32,118.186,305.506,14,59,68293,12337
+llama3.1:8b,baseline + verification,eTour_en,UC14.txt,True,92,180.118,142.327,322.445,17,72,67586,12870
+llama3.1:8b,baseline + verification,iTrust,UC10E1.txt,True,68,85.618,114.281,199.899,14,48,65883,6654
+llama3.1:8b,baseline + verification,iTrust,UC10E2.txt,True,74,161.76,100.785,262.545,14,54,40112,11240
+llama3.1:8b,baseline + verification,iTrust,UC10S2.txt,True,79,93.643,109.839,203.482,13,59,54173,7794
+llama3.1:8b,baseline + verification,iTrust,UC11E1.txt,True,83,111.031,154.832,265.863,17,63,91207,8896
+llama3.1:8b,definition,SMOS,SMOS1.txt,True,20,92.165,0.0,92.165,0,0,23295,3988
+llama3.1:8b,definition,SMOS,SMOS10.txt,True,20,96.318,0.0,96.318,0,0,26359,4020
+llama3.1:8b,definition,SMOS,SMOS11.txt,True,20,113.831,0.0,113.831,0,0,33643,4444
+llama3.1:8b,definition,SMOS,SMOS14.txt,True,20,101.992,0.0,101.992,0,0,26729,4311
+llama3.1:8b,definition,eTour_en,UC1.txt,True,20,126.563,0.0,126.563,0,0,40427,4595
+llama3.1:8b,definition,eTour_en,UC10.txt,True,20,97.221,0.0,97.221,0,0,33678,3541
+llama3.1:8b,definition,eTour_en,UC11.txt,True,20,107.281,0.0,107.281,0,0,31794,4145
+llama3.1:8b,definition,eTour_en,UC14.txt,True,20,109.696,0.0,109.696,0,0,31322,4329
+llama3.1:8b,definition,iTrust,UC10E1.txt,True,20,99.004,0.0,99.004,0,0,33936,3441
+llama3.1:8b,definition,iTrust,UC10E2.txt,True,20,77.346,0.0,77.346,0,0,18968,3210
+llama3.1:8b,definition,iTrust,UC10S2.txt,True,20,81.888,0.0,81.888,0,0,24547,3194
+llama3.1:8b,definition,iTrust,UC11E1.txt,True,20,106.841,0.0,106.841,0,0,39543,3468
+llama3.1:8b,summary,SMOS,SMOS1.txt,True,20,125.362,0.0,125.362,0,0,23866,5535
+llama3.1:8b,summary,SMOS,SMOS10.txt,True,20,109.485,0.0,109.485,0,0,27446,4513
+llama3.1:8b,summary,SMOS,SMOS11.txt,True,20,127.047,0.0,127.047,0,0,35608,5034
+llama3.1:8b,summary,SMOS,SMOS14.txt,True,20,121.594,0.0,121.594,0,0,28365,5096
+llama3.1:8b,summary,eTour_en,UC1.txt,True,20,204.803,0.0,204.803,0,0,45536,8036
+llama3.1:8b,summary,eTour_en,UC10.txt,True,20,121.795,0.0,121.795,0,0,37507,4287
+llama3.1:8b,summary,eTour_en,UC11.txt,True,20,135.405,0.0,135.405,0,0,35330,4954
+llama3.1:8b,summary,eTour_en,UC14.txt,True,20,130.811,0.0,130.811,0,0,35819,4682
+llama3.1:8b,summary,iTrust,UC10E1.txt,True,20,125.489,0.0,125.489,0,0,38213,4016
+llama3.1:8b,summary,iTrust,UC10E2.txt,True,20,118.465,0.0,118.465,0,0,21689,4704
+llama3.1:8b,summary,iTrust,UC10S2.txt,True,20,117.901,0.0,117.901,0,0,28057,4347
+llama3.1:8b,summary,iTrust,UC11E1.txt,True,20,129.586,0.0,129.586,0,0,43870,3809
+llama3.1:8b,project,SMOS,SMOS1.txt,True,20,130.214,0.0,130.214,0,0,23055,5450
+llama3.1:8b,project,SMOS,SMOS10.txt,True,20,105.817,0.0,105.817,0,0,26119,4077
+llama3.1:8b,project,SMOS,SMOS11.txt,True,20,107.297,0.0,107.297,0,0,33403,3795
+llama3.1:8b,project,SMOS,SMOS14.txt,True,20,132.162,0.0,132.162,0,0,26489,5355
+llama3.1:8b,project,eTour_en,UC1.txt,True,20,123.121,0.0,123.121,0,0,40187,3906
+llama3.1:8b,project,eTour_en,UC10.txt,True,20,114.042,0.0,114.042,0,0,33438,3925
+llama3.1:8b,project,eTour_en,UC11.txt,True,20,107.581,0.0,107.581,0,0,31554,3691
+llama3.1:8b,project,eTour_en,UC14.txt,True,20,114.13,0.0,114.13,0,0,31082,3940
+llama3.1:8b,project,iTrust,UC10E1.txt,True,20,284.362,0.0,284.362,0,0,33556,11452
+llama3.1:8b,project,iTrust,UC10E2.txt,True,20,86.309,0.0,86.309,0,0,18588,3622
+llama3.1:8b,project,iTrust,UC10S2.txt,True,20,109.126,0.0,109.126,0,0,24167,4552
+llama3.1:8b,project,iTrust,UC11E1.txt,True,20,102.696,0.0,102.696,0,0,39163,3261
+llama3.1:8b,examples,SMOS,SMOS1.txt,True,20,119.496,0.0,119.496,0,0,37135,4747
+llama3.1:8b,examples,SMOS,SMOS10.txt,True,20,111.918,0.0,111.918,0,0,40199,4239
+llama3.1:8b,examples,SMOS,SMOS11.txt,True,20,141.696,0.0,141.696,0,0,47483,5282
+llama3.1:8b,examples,SMOS,SMOS14.txt,True,20,128.424,0.0,128.424,0,0,40569,5084
+llama3.1:8b,examples,eTour_en,UC1.txt,True,20,146.869,0.0,146.869,0,0,59387,4824
+llama3.1:8b,examples,eTour_en,UC10.txt,True,20,135.4,0.0,135.4,0,0,52638,4787
+llama3.1:8b,examples,eTour_en,UC11.txt,True,20,114.877,0.0,114.877,0,0,50754,3928
+llama3.1:8b,examples,eTour_en,UC14.txt,True,20,129.966,0.0,129.966,0,0,50282,4700
+llama3.1:8b,examples,iTrust,UC10E1.txt,True,20,113.728,0.0,113.728,0,0,51136,4005
+llama3.1:8b,examples,iTrust,UC10E2.txt,True,20,100.505,0.0,100.505,0,0,36168,4425
+llama3.1:8b,examples,iTrust,UC10S2.txt,True,20,113.443,0.0,113.443,0,0,41747,4836
+llama3.1:8b,examples,iTrust,UC11E1.txt,True,20,122.45,0.0,122.45,0,0,56743,4243
+llama3.1:8b,definition+summary,SMOS,SMOS1.txt,True,20,107.541,0.0,107.541,0,0,25446,4690
+llama3.1:8b,definition+summary,SMOS,SMOS10.txt,True,20,190.037,0.0,190.037,0,0,29026,8120
+llama3.1:8b,definition+summary,SMOS,SMOS11.txt,True,20,129.398,0.0,129.398,0,0,37188,4876
+llama3.1:8b,definition+summary,SMOS,SMOS14.txt,True,20,126.842,0.0,126.842,0,0,29945,4975
+llama3.1:8b,definition+summary,eTour_en,UC1.txt,True,20,141.941,0.0,141.941,0,0,47116,4451
+llama3.1:8b,definition+summary,eTour_en,UC10.txt,True,20,131.466,0.0,131.466,0,0,39087,4439
+llama3.1:8b,definition+summary,eTour_en,UC11.txt,True,20,216.432,0.0,216.432,0,0,36910,8560
+llama3.1:8b,definition+summary,eTour_en,UC14.txt,True,20,125.199,0.0,125.199,0,0,37399,4260
+llama3.1:8b,definition+summary,iTrust,UC10E1.txt,True,20,124.218,0.0,124.218,0,0,39793,3948
+llama3.1:8b,definition+summary,iTrust,UC10E2.txt,True,20,100.168,0.0,100.168,0,0,23269,3799
+llama3.1:8b,definition+summary,iTrust,UC10S2.txt,True,20,111.81,0.0,111.81,0,0,29637,4025
+llama3.1:8b,definition+summary,iTrust,UC11E1.txt,True,20,136.194,0.0,136.194,0,0,45450,4187
+llama3.1:8b,definition+summary + verification,SMOS,SMOS1.txt,True,36,107.541,57.916,165.457,11,16,40632,6899
+llama3.1:8b,definition+summary + verification,SMOS,SMOS10.txt,True,40,190.037,47.708,237.746,7,20,42258,9941
+llama3.1:8b,definition+summary + verification,SMOS,SMOS11.txt,True,53,129.398,104.799,234.197,14,33,71915,8380
+llama3.1:8b,definition+summary + verification,SMOS,SMOS14.txt,True,47,126.842,67.323,194.165,9,27,51060,7479
+llama3.1:8b,definition+summary + verification,eTour_en,UC1.txt,True,60,141.941,105.545,247.486,10,40,82378,7858
+llama3.1:8b,definition+summary + verification,eTour_en,UC10.txt,True,57,131.466,79.57,211.036,9,37,57661,7590
+llama3.1:8b,definition+summary + verification,eTour_en,UC11.txt,True,34,216.432,27.072,243.504,4,14,41736,9728
+llama3.1:8b,definition+summary + verification,eTour_en,UC14.txt,True,68,125.199,94.491,219.69,11,48,63660,7791
+llama3.1:8b,definition+summary + verification,iTrust,UC10E1.txt,True,57,124.218,87.159,211.378,8,37,73918,6564
+llama3.1:8b,definition+summary + verification,iTrust,UC10E2.txt,True,56,100.168,58.014,158.182,8,36,35054,6285
+llama3.1:8b,definition+summary + verification,iTrust,UC10S2.txt,True,28,111.81,18.646,130.457,2,8,35349,4696
+llama3.1:8b,definition+summary + verification,iTrust,UC11E1.txt,True,53,136.194,76.929,213.123,8,33,72814,6723

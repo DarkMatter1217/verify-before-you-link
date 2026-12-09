@@ -1,0 +1,314 @@
+{
+ "strict": {
+  "slice": "judged",
+  "projects": [
+   {
+    "project": "SMOS",
+    "requirements": 4,
+    "gold": 65,
+    "predicted": 73,
+    "tp": 28,
+    "fp": 45,
+    "fn": 37,
+    "p": 0.3835616438356164,
+    "r": 0.4307692307692308,
+    "f1": 0.40579710144927533,
+    "f2": 0.42042042042042044
+   },
+   {
+    "project": "eTour_en",
+    "requirements": 4,
+    "gold": 18,
+    "predicted": 66,
+    "tp": 13,
+    "fp": 53,
+    "fn": 5,
+    "p": 0.19696969696969696,
+    "r": 0.7222222222222222,
+    "f1": 0.30952380952380953,
+    "f2": 0.4710144927536232
+   },
+   {
+    "project": "iTrust",
+    "requirements": 4,
+    "gold": 7,
+    "predicted": 58,
+    "tp": 0,
+    "fp": 58,
+    "fn": 7,
+    "p": 0.0,
+    "r": 0.0,
+    "f1": 0.0,
+    "f2": 0.0
+   },
+   {
+    "project": "Avg.",
+    "p": 0.19351044693510444,
+    "r": 0.38433048433048433,
+    "f1": 0.23844030365769495,
+    "f2": 0.2971449710580145
+   },
+   {
+    "project": "w. Avg.",
+    "p": 0.31641068216410684,
+    "r": 0.4555555555555556,
+    "f1": 0.3549804462847941,
+    "f2": 0.3978398688543616
+   }
+  ],
+  "requirements": [
+   {
+    "project": "SMOS",
+    "requirement": "SMOS1",
+    "tp": 6,
+    "fp": 13,
+    "fn": 1,
+    "f1": 0.46153846153846156
+   },
+   {
+    "project": "SMOS",
+    "requirement": "SMOS10",
+    "tp": 11,
+    "fp": 7,
+    "fn": 8,
+    "f1": 0.5945945945945946
+   },
+   {
+    "project": "SMOS",
+    "requirement": "SMOS11",
+    "tp": 6,
+    "fp": 13,
+    "fn": 13,
+    "f1": 0.3157894736842105
+   },
+   {
+    "project": "SMOS",
+    "requirement": "SMOS14",
+    "tp": 5,
+    "fp": 12,
+    "fn": 15,
+    "f1": 0.2702702702702703
+   },
+   {
+    "project": "eTour_en",
+    "requirement": "UC1",
+    "tp": 2,
+    "fp": 15,
+    "fn": 2,
+    "f1": 0.19047619047619047
+   },
+   {
+    "project": "eTour_en",
+    "requirement": "UC10",
+    "tp": 6,
+    "fp": 12,
+    "fn": 1,
+    "f1": 0.48
+   },
+   {
+    "project": "eTour_en",
+    "requirement": "UC11",
+    "tp": 1,
+    "fp": 13,
+    "fn": 1,
+    "f1": 0.125
+   },
+   {
+    "project": "eTour_en",
+    "requirement": "UC14",
+    "tp": 4,
+    "fp": 13,
+    "fn": 1,
+    "f1": 0.36363636363636365
+   },
+   {
+    "project": "iTrust",
+    "requirement": "UC10E1",
+    "tp": 0,
+    "fp": 14,
+    "fn": 2,
+    "f1": 0.0
+   },
+   {
+    "project": "iTrust",
+    "requirement": "UC10E2",
+    "tp": 0,
+    "fp": 14,
+    "fn": 2,
+    "f1": 0.0
+   },
+   {
+    "project": "iTrust",
+    "requirement": "UC10S2",
+    "tp": 0,
+    "fp": 13,
+    "fn": 1,
+    "f1": 0.0
+   },
+   {
+    "project": "iTrust",
+    "requirement": "UC11E1",
+    "tp": 0,
+    "fp": 17,
+    "fn": 2,
+    "f1": 0.0
+   }
+  ]
+ },
+ "tolerant": {
+  "slice": "judged",
+  "projects": [
+   {
+    "project": "SMOS",
+    "requirements": 4,
+    "gold": 65,
+    "predicted": 73,
+    "tp": 28,
+    "fp": 45,
+    "fn": 37,
+    "p": 0.3835616438356164,
+    "r": 0.4307692307692308,
+    "f1": 0.40579710144927533,
+    "f2": 0.42042042042042044
+   },
+   {
+    "project": "eTour_en",
+    "requirements": 4,
+    "gold": 18,
+    "predicted": 66,
+    "tp": 13,
+    "fp": 53,
+    "fn": 5,
+    "p": 0.19696969696969696,
+    "r": 0.7222222222222222,
+    "f1": 0.30952380952380953,
+    "f2": 0.4710144927536232
+   },
+   {
+    "project": "iTrust",
+    "requirements": 4,
+    "gold": 7,
+    "predicted": 58,
+    "tp": 0,
+    "fp": 58,
+    "fn": 7,
+    "p": 0.0,
+    "r": 0.0,
+    "f1": 0.0,
+    "f2": 0.0
+   },
+   {
+    "project": "Avg.",
+    "p": 0.19351044693510444,
+    "r": 0.38433048433048433,
+    "f1": 0.23844030365769495,
+    "f2": 0.2971449710580145
+   },
+   {
+    "project": "w. Avg.",
+    "p": 0.31641068216410684,
+    "r": 0.4555555555555556,
+    "f1": 0.3549804462847941,
+    "f2": 0.3978398688543616
+   }
+  ],
+  "requirements": [
+   {
+    "project": "SMOS",
+    "requirement": "SMOS1",
+    "tp": 6,
+    "fp": 13,
+    "fn": 1,
+    "f1": 0.46153846153846156
+   },
+   {
+    "project": "SMOS",
+    "requirement": "SMOS10",
+    "tp": 11,
+    "fp": 7,
+    "fn": 8,
+    "f1": 0.5945945945945946
+   },
+   {
+    "project": "SMOS",
+    "requirement": "SMOS11",
+    "tp": 6,
+    "fp": 13,
+    "fn": 13,
+    "f1": 0.3157894736842105
+   },
+   {
+    "project": "SMOS",
+    "requirement": "SMOS14",
+    "tp": 5,
+    "fp": 12,
+    "fn": 15,
+    "f1": 0.2702702702702703
+   },
+   {
+    "project": "eTour_en",
+    "requirement": "UC1",
+    "tp": 2,
+    "fp": 15,
+    "fn": 2,
+    "f1": 0.19047619047619047
+   },
+   {
+    "project": "eTour_en",
+    "requirement": "UC10",
+    "tp": 6,
+    "fp": 12,
+    "fn": 1,
+    "f1": 0.48
+   },
+   {
+    "project": "eTour_en",
+    "requirement": "UC11",
+    "tp": 1,
+    "fp": 13,
+    "fn": 1,
+    "f1": 0.125
+   },
+   {
+    "project": "eTour_en",
+    "requirement": "UC14",
+    "tp": 4,
+    "fp": 13,
+    "fn": 1,
+    "f1": 0.36363636363636365
+   },
+   {
+    "project": "iTrust",
+    "requirement": "UC10E1",
+    "tp": 0,
+    "fp": 14,
+    "fn": 2,
+    "f1": 0.0
+   },
+   {
+    "project": "iTrust",
+    "requirement": "UC10E2",
+    "tp": 0,
+    "fp": 14,
+    "fn": 2,
+    "f1": 0.0
+   },
+   {
+    "project": "iTrust",
+    "requirement": "UC10S2",
+    "tp": 0,
+    "fp": 13,
+    "fn": 1,
+    "f1": 0.0
+   },
+   {
+    "project": "iTrust",
+    "requirement": "UC11E1",
+    "tp": 0,
+    "fp": 17,
+    "fn": 2,
+    "f1": 0.0
+   }
+  ]
+ }
+}

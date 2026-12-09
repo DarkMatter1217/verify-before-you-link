@@ -1,7 +1,7 @@
 # Results: where they are
 
 The results stay where the code writes them, so every script works on them in place. This page is the index.
-State: 19 November 2026. RQ1 is final (two runs). RQ2/RQ3 are complete on the dev and test slices for both models.
+State: 9 December 2026. RQ1 is final (two runs). RQ2/RQ3 are complete on the dev and test slices for both models. The laptop timing of RQ2/RQ3 (for RQ4) is in.
 
 **RQ1 has two runs.** The main result is the run on Rahul's laptop (MacBook Pro, M5 Pro, 24 GB; Ollama 0.40.14), as the proposal planned. The second run, on a Colab L4 GPU (Ollama 0.40.2), shows how much a repeat run differs; RQ2 and RQ3 use its candidate pairs. The two runs agree to within 0.008 average F1: [`reports/rq1-laptop-vs-colab.md`](../reports/rq1-laptop-vs-colab.md).
 
@@ -21,6 +21,7 @@ State: 19 November 2026. RQ1 is final (two runs). RQ2/RQ3 are complete on the de
 | RQ2/RQ3 pipeline log | [`harness/runs/pipeline-dev.log`](../harness/runs/pipeline-dev.log) |
 | RQ2/RQ3 runs on test | `harness/runs/<variant>__<model>__colab-l4__test/`, comparisons in `harness/runs/test-comparisons-<model>.json`, log in `harness/runs/pipeline-test.log`, stages in [`reports/test-timeline.md`](../reports/test-timeline.md) |
 | RQ2/RQ3 saved answers (every prompt's answer, with timing and token counts) | `harness/cache/<model>__colab-l4.jsonl` |
+| RQ2/RQ3 time per requirement on a laptop (for RQ4): run on Rahul's MacBook Pro (M5 Pro, 24 GB; Ollama 0.40.14), 8–9 Dec, every test configuration on 12 test requirements | [`harness/runs/laptop-timing/timing.md`](../harness/runs/laptop-timing/timing.md); per call and per requirement in `calls.csv` and `requirements.csv`; saved answers in `answers/`; script `harness/laptop_timing.py` |
 | GPT-4o results used for comparison (LiSSA's own) | `LiSSA-RATLR-V2/lissa/results-r2c/`, `Evaluation-Req2Code.xlsx` |
 
 Each run folder has `metrics.md` (readable tables), `metrics.json`, `decisions.csv` (one row per candidate pair, with the model's answer) and `run.json` (model digest, settings, file hashes, time).
@@ -62,6 +63,17 @@ Claim verification lowered F1 at every τ for both models. Full tables: `harness
 | Best prompt + verification, τ = 0.2 | 0.279 | no difference | 0.280 | no difference |
 
 Full tables, exact p-values and the stage-by-stage record: [`reports/test-timeline.md`](../reports/test-timeline.md) (last section).
+
+**RQ4, time per requirement on a laptop** (Rahul's MacBook Pro, M5 Pro, 24 GB, Ollama 0.40.14; the first 4 test requirements of each project, 12 in all; every answer asked fresh on the laptop; model loading left out). Median, with the middle half of the values (interquartile range) in brackets:
+
+| Model | Prompt only | With verification |
+|---|---|---|
+| Qwen2.5-Coder-14B, baseline | 114.0 s (85.8–129.9 s) | 145.3 s (99.0–183.2 s) |
+| Qwen2.5-Coder-14B, examples (best) | 122.1 s (115.2–149.1 s) | 144.1 s (131.1–192.2 s) |
+| Llama-3.1-8B, baseline | 139.1 s (94.7–179.6 s) | 267.1 s (223.5–302.6 s) |
+| Llama-3.1-8B, definition+summary (best) | 128.1 s (114.9–140.5 s) | 212.3 s (172.6–236.9 s) |
+
+Every other prompt, the time per call, the tokens and the per-project times are in [`harness/runs/laptop-timing/timing.md`](../harness/runs/laptop-timing/timing.md).
 
 The run folders also contain tolerant-rule scores. They are used only in RQ4, to measure the cost of answers that lack the `<trace>` tag (see [`reports/proposal-compliance.md`](../reports/proposal-compliance.md), section 2.5).
 

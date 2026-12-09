@@ -1,0 +1,10 @@
+SMOS1,ServletLogin
+SMOS1,User
+SMOS10,Role
+SMOS10,ServletAssignRole
+SMOS10,ServletShowUserRoleForm
+SMOS11,ManagerTeaching
+SMOS11,ServletAddRemoveTeachingsAsAddress
+SMOS11,ServletAddTeachingAsTeacher
+SMOS14,ManagerClassroom
+SMOS14,ServletInsertClassroom

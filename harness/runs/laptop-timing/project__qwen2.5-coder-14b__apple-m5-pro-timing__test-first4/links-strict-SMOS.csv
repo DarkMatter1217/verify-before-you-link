@@ -1,0 +1,6 @@
+SMOS1,LoginException
+SMOS10,Role
+SMOS10,ServletShowUserRoleForm
+SMOS11,ServletAddRemoveTeachingsAsAddress
+SMOS11,ServletShowTeacherTeachingFormByClass
+SMOS11,Teaching

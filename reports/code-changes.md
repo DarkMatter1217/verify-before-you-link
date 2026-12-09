@@ -45,6 +45,7 @@ This is why the change is larger than a few lines: it replaces one library call 
 | `reports/rq1_laptop_timing.py` | RQ4: time per question and per requirement of the laptop RQ1 run, from LiSSA's time-stamped logs. Writes `rq1-laptop/timing.md`. |
 | `LiSSA-RATLR-V2/lissa/local/` | Helpers for the runner: model settings (`models.conf`), a check that each model loads fully on the GPU before a run (`preflight.py`), configuration generation and result summaries. |
 | `LiSSA-RATLR-V2/lissa/env-template-ollama` | Tells LiSSA where Ollama runs. |
+| `harness/laptop_timing.py` | RQ4: times every frozen test configuration on a laptop. It runs `run.py` and `verify.py` unchanged on the first 4 test requirements of each project, checks the run conditions at every step (Ollama version, one request at a time, model digests, model fully on the GPU, mains power) and writes `harness/runs/laptop-timing/timing.md`. Run on Rahul's MacBook Pro (M5 Pro, 24 GB, Ollama 0.40.14), 8–9 Dec 2026. |
 | `harness/` | Our Python code for RQ2 (prompt variants), RQ3 (claim verification) and the analysis (Wilcoxon, Holm). It copies LiSSA's prompt, retrieval candidates, answer parsing and metrics exactly. `harness/selftest.py` and `harness/check_rq1.py` prove this against LiSSA's own files. |
 | `colab/` | The two Colab notebooks and three scripts that ran RQ1–RQ3. See [`colab/README.md`](../colab/README.md). |
 

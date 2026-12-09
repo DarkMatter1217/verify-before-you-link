@@ -1,0 +1,11 @@
+UC1,CulturalHeritage
+UC1,CulturalHeritageAgencyManager
+UC1,ICulturalHeritageAgencyManager
+UC1,IDBCulturalHeritage
+UC1,IDBTag
+UC10,IDBRefreshmentPoint
+UC10,IRefreshmentPointAgencyManager
+UC10,IRefreshmentPointCommonManager
+UC10,RefreshmentPointCommonManager
+UC11,IDBConvention
+UC14,IDBTourist

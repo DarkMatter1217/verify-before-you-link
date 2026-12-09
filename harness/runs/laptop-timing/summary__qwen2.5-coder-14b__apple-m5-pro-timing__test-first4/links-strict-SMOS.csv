@@ -1,0 +1,10 @@
+SMOS1,LoginException
+SMOS10,Role
+SMOS10,ServletShowUserRoleForm
+SMOS10,UserListItem
+SMOS11,Role
+SMOS11,ServletLoadClassByAccademicYear
+SMOS11,ServletLoadTeachingList
+SMOS11,ServletRemoveTeachingAsTeacher
+SMOS11,ServletShowTeacherTeachingFormByClass
+SMOS14,Classroom

@@ -1,0 +1,6 @@
+UC1,CulturalHeritage
+UC1,CulturalHeritageAgencyManager
+UC1,ICulturalHeritageAgencyManager
+UC1,IDBCulturalHeritage
+UC11,IDBConvention
+UC14,BeanTourist

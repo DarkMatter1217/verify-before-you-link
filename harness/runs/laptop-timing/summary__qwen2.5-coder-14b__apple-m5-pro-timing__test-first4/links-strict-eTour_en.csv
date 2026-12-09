@@ -1,0 +1,16 @@
+UC1,IDBTag
+UC1,TagAgencyOperatorManager
+UC1,TouristAgencyManager
+UC10,DBRefreshmentPoint
+UC10,DBVisitPR
+UC10,IDBRefreshmentPoint
+UC10,IRefreshmentPointAgencyManager
+UC10,ISearch
+UC10,RefreshmentPointCommonManager
+UC10,SiteTableModel
+UC11,IDBVisitPR
+UC14,BeanTourist
+UC14,DBSearchPreference
+UC14,IDBSearchPreference
+UC14,IDBVisitBC
+UC14,TouristAgencyManager
