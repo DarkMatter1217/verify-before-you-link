@@ -74,7 +74,7 @@ The report will describe it as an extension.
 
 LiSSA's significance runs used five seeds. At temperature 0, the seed made no difference in our smoke tests, so we ran one seed (`133742243`, LiSSA's first). The variation that does exist comes from the GPU session, which section 2.2 measures.
 
-### 2.5 Answer parsing: strict for all results, tolerant only in RQ4
+### 2.5 Answer parsing: strict for all results, tolerant (and "start or end") only in RQ4
 
 **What the proposal says.** RQ1 metrics are computed "exactly as LiSSA does", and LiSSA is run "unchanged". RQ2–RQ3 report precision, recall and F1 and test per-requirement F1. The proposal names no second parsing rule.
 
@@ -89,6 +89,10 @@ LiSSA's significance runs used five seeds. At temperature 0, the seed made no di
 - The proposal fixes the scoring to LiSSA's. Choosing prompts or τ, or running the Wilcoxon tests, with a different rule would change the study.
 
 **What it shows so far (dev slice, Qwen):** strict average F1 0.17–0.21, tolerant 0.32–0.33 for the baseline, `definition` and `summary`. The added information hardly changes Qwen's actual yes/no judgement, but it makes Qwen leave out the tag more often.
+
+**Test slice, every configuration (9 Dec; `harness/missing_tag_cost.py`, results in `harness/runs/test-missing-tag.md`).**
+- **Qwen** leaves out the tag in 46–79% of its answers, and every one of those answers starts with "Yes" or "No", so the tolerant rule reads all of them. Without examples, the tag error costs Qwen 0.10–0.15 average F1 (baseline 0.249 strict vs 0.350 tolerant, about GPT-4o's 0.352). With examples it costs 0.001, because the examples show the tag and Qwen then almost always uses it.
+- **Llama** leaves out the tag in 0–25% of its answers, but none of them starts with "Yes" or "No". Reading the answers showed that Llama almost always writes its decision as a last line `<yes>` or `<no>` instead. We therefore added a second descriptive reading, "start or end", which also takes a yes or no standing alone on the last line. It was added after reading the test answers, so it only describes this error and is never used to choose or test anything. With it, the tag error costs Llama 0.000–0.010 average F1: the links it would add are mostly wrong (for example 28 correct of 157 for the baseline).
 
 ## 3. Wording for the final report
 

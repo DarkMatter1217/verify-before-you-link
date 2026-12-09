@@ -22,6 +22,7 @@ State: 9 December 2026. RQ1 is final (two runs). RQ2/RQ3 are complete on the dev
 | RQ2/RQ3 runs on test | `harness/runs/<variant>__<model>__colab-l4__test/`, comparisons in `harness/runs/test-comparisons-<model>.json`, log in `harness/runs/pipeline-test.log`, stages in [`reports/test-timeline.md`](../reports/test-timeline.md) |
 | RQ2/RQ3 saved answers (every prompt's answer, with timing and token counts) | `harness/cache/<model>__colab-l4.jsonl` |
 | RQ2/RQ3 time per requirement on a laptop (for RQ4): run on Rahul's MacBook Pro (M5 Pro, 24 GB; Ollama 0.40.14), 8–9 Dec, every test configuration on 12 test requirements | [`harness/runs/laptop-timing/timing.md`](../harness/runs/laptop-timing/timing.md); per call and per requirement in `calls.csv` and `requirements.csv`; saved answers in `answers/`; script `harness/laptop_timing.py` |
+| RQ3 extra tests (verification within the same prompt; links without claims) and RQ4 missing-tag cost | `harness/runs/test-within-prompt.json`, `harness/runs/test-no-claims-keep.json`, [`harness/runs/test-missing-tag.md`](../harness/runs/test-missing-tag.md); stages in [`reports/analysis-timeline.md`](../reports/analysis-timeline.md) |
 | GPT-4o results used for comparison (LiSSA's own) | `LiSSA-RATLR-V2/lissa/results-r2c/`, `Evaluation-Req2Code.xlsx` |
 
 Each run folder has `metrics.md` (readable tables), `metrics.json`, `decisions.csv` (one row per candidate pair, with the model's answer) and `run.json` (model digest, settings, file hashes, time).
@@ -86,7 +87,18 @@ Full tables, exact p-values and the stage-by-stage record: [`reports/test-timeli
 
 Every other prompt, the time per call, the tokens and the per-project times are in [`harness/runs/laptop-timing/timing.md`](../harness/runs/laptop-timing/timing.md).
 
-The run folders also contain tolerant-rule scores. They are used only in RQ4, to measure the cost of answers that lack the `<trace>` tag (see [`reports/proposal-compliance.md`](../reports/proposal-compliance.md), section 2.5).
+**RQ4, missing answer tag** (test slice; [`harness/runs/test-missing-tag.md`](../harness/runs/test-missing-tag.md), made by `python3 harness/missing_tag_cost.py`). Average F1 with LiSSA's strict rule, and when the decision is also read from answers without the tag. These readings are used only in RQ4 (see [`reports/proposal-compliance.md`](../reports/proposal-compliance.md), section 2.5):
+
+| Prompt | Qwen: no tag | Qwen: strict → tag error read | Llama: no tag | Llama: strict → tag error read |
+|---|---|---|---|---|
+| Baseline | 65% | 0.249 → 0.350 | 17% | 0.260 → 0.265 |
+| + definition | 75% | 0.199 → 0.338 | 5% | 0.313 → 0.313 |
+| + summary | 76% | 0.220 → 0.350 | 25% | 0.257 → 0.267 |
+| + project | 79% | 0.213 → 0.361 | 8% | 0.254 → 0.261 |
+| + examples | 46% | 0.322 → 0.323 | 0% | 0.158 → 0.158 |
+| + definition+summary | | | 7% | 0.312 → 0.314 |
+
+Qwen's answers without the tag all start with "Yes" or "No" (the tolerant rule reads them). Llama's put the decision on the last line as `<yes>` or `<no>` (the "start or end" reading). The tag error costs Qwen 0.10–0.15 F1 without examples, and Llama at most 0.010.
 
 ## Recomputing a table
 

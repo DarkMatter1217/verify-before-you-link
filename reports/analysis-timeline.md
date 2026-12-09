@@ -68,3 +68,40 @@ The raw p-values of the two baseline rows are the same as in the frozen tests (`
 - Verification makes F1 significantly worse within every prompt of both models, including each model's best prompt. The 2×2 is now complete: verification raises precision but loses more recall, with or without prompt enrichment.
 - For Qwen, missing claims explain part of the recall loss: about half for the baseline (0.024 of 0.051) and about a quarter for examples (0.019 of 0.067). Even with those links kept, F1 stays below the unverified prompt.
 - For Llama, missing claims explain none of it: Llama gave claims for every link but one, so its recall loss comes from claims that the check judged not supported or that cite identifiers not found in the file. The RQ4 error coding looks at these cases.
+
+## 2026-12-09: RQ4, what the missing answer tag costs, for every configuration
+
+**What was done** (no new model calls)
+- New script `harness/missing_tag_cost.py`. For every test configuration (11 prompt runs, 4,100 answers each) it counts the answers without the `<trace>` tag, sorts them by how they state the decision, and scores the run with LiSSA's strict rule and with readings that take the decision from such answers.
+- First version miscounted: it indexed the answers by their saved-answer key, and 60 candidate pairs share a key with another pair (identical prompt text), so a few answers were dropped. Fixed before any result was used; the counts now match a direct count of `decisions.csv`.
+
+**Found while checking the counts**
+- All of Qwen's answers without the tag start with "Yes" or "No", so the tolerant rule (fixed on dev) reads every one.
+- None of Llama's do. Reading them showed that Llama almost always ends with a line `<yes>` or `<no>`, i.e. the tag without the word "trace" (626 of the 635 baseline answers without the tag that were not cut off).
+- So a second reading, "start or end", was added: it also takes a yes or no that stands alone on the last line. It was added after reading the test answers, so it only describes this error and is not used to choose or test anything.
+
+**Results** (plain average F1 over the three projects)
+
+| Model | Prompt | No tag | Strict | Tolerant (start) | Start or end | Links added by start or end (correct) |
+|---|---|---|---|---|---|---|
+| Qwen | baseline | 2,684 (65%) | 0.249 | 0.350 | 0.350 | 195 (132) |
+| Qwen | definition | 3,086 (75%) | 0.199 | 0.338 | 0.338 | 149 (114) |
+| Qwen | summary | 3,099 (76%) | 0.220 | 0.350 | 0.350 | 307 (176) |
+| Qwen | project | 3,222 (79%) | 0.213 | 0.361 | 0.361 | 258 (165) |
+| Qwen | examples | 1,869 (46%) | 0.322 | 0.323 | 0.323 | 1 (1) |
+| Llama | baseline | 682 (17%) | 0.260 | 0.260 | 0.265 | 157 (28) |
+| Llama | definition | 198 (5%) | 0.313 | 0.313 | 0.313 | 15 (2) |
+| Llama | summary | 1,037 (25%) | 0.257 | 0.257 | 0.267 | 221 (45) |
+| Llama | project | 316 (8%) | 0.254 | 0.255 | 0.261 | 147 (23) |
+| Llama | examples | 1 (0%) | 0.158 | 0.158 | 0.158 | 0 (0) |
+| Llama | definition+summary | 295 (7%) | 0.312 | 0.312 | 0.314 | 16 (6) |
+
+Answers cut off at the 4,096-token limit: none for Qwen; 28–47 per prompt for Llama (1 with examples).
+For the verification runs, the links these readings would add were never verified, so only their number is reported (`test-missing-tag.md`).
+
+**What it shows**
+- For Qwen, the missing tag is the largest single error: it costs 0.10–0.15 average F1 for every prompt without examples. Read tolerantly, Qwen's plain baseline (0.350) is level with GPT-4o (0.352) on the same requirements.
+- Qwen's large RQ2 gain from examples (0.249 → 0.322 strict) is therefore mostly a format effect: the examples show the tag, Qwen then keeps to the format, and read tolerantly the examples prompt even scores lower than the baseline (0.323 vs 0.350).
+- When Qwen writes no tag, it mostly says "No" (90–100% of those answers). But its untagged "Yes" answers are right more often than its tagged ones: 57–77% of them are correct links, against 30–47% of its tagged "yes" answers. The strict rule throws away Qwen's most reliable links.
+- For Llama, the missing tag costs little (at most 0.010 F1): its hidden "yes" decisions are mostly wrong (13–38% correct, about as often as its tagged "yes" answers, 17–30%).
+- This finding only explains the strict results. All RQ1–RQ3 results stay on LiSSA's strict rule, as the proposal fixes.

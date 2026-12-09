@@ -1,0 +1,410 @@
+{
+ "classification": [
+  {
+   "model": "qwen2.5-coder-14b",
+   "prompt": "baseline",
+   "answers": 4100,
+   "no_tag": 2684,
+   "no_tag_starts_yes": 195,
+   "no_tag_starts_no": 2489,
+   "no_tag_neither": 0,
+   "cut_at_limit": 0,
+   "no_tag_other_ends_yes": 0,
+   "no_tag_other_ends_no": 0,
+   "no_tag_unreadable": 0,
+   "links_added_by_tolerant": 195,
+   "of_these_correct": 132,
+   "links_added_by_start_or_end": 195,
+   "of_these_correct_start_or_end": 132,
+   "strict": {
+    "p": 0.40371521724173765,
+    "r": 0.22189483655718623,
+    "f1": 0.24852970655596288
+   },
+   "tolerant": {
+    "p": 0.45502391949378135,
+    "r": 0.35151867871571846,
+    "f1": 0.3497110505038465
+   },
+   "start_or_end": {
+    "p": 0.45502391949378135,
+    "r": 0.35151867871571846,
+    "f1": 0.3497110505038465
+   }
+  },
+  {
+   "model": "qwen2.5-coder-14b",
+   "prompt": "definition",
+   "answers": 4100,
+   "no_tag": 3086,
+   "no_tag_starts_yes": 149,
+   "no_tag_starts_no": 2937,
+   "no_tag_neither": 0,
+   "cut_at_limit": 0,
+   "no_tag_other_ends_yes": 0,
+   "no_tag_other_ends_no": 0,
+   "no_tag_unreadable": 0,
+   "links_added_by_tolerant": 149,
+   "of_these_correct": 114,
+   "links_added_by_start_or_end": 149,
+   "of_these_correct_start_or_end": 114,
+   "strict": {
+    "p": 0.5097791997032504,
+    "r": 0.13700370120351618,
+    "f1": 0.19882784735614495
+   },
+   "tolerant": {
+    "p": 0.6007855626326963,
+    "r": 0.2710540327561604,
+    "f1": 0.33760124876361386
+   },
+   "start_or_end": {
+    "p": 0.6007855626326963,
+    "r": 0.2710540327561604,
+    "f1": 0.33760124876361386
+   }
+  },
+  {
+   "model": "qwen2.5-coder-14b",
+   "prompt": "summary",
+   "answers": 4100,
+   "no_tag": 3099,
+   "no_tag_starts_yes": 307,
+   "no_tag_starts_no": 2792,
+   "no_tag_neither": 0,
+   "cut_at_limit": 0,
+   "no_tag_other_ends_yes": 0,
+   "no_tag_other_ends_no": 0,
+   "no_tag_unreadable": 0,
+   "links_added_by_tolerant": 307,
+   "of_these_correct": 176,
+   "links_added_by_start_or_end": 307,
+   "of_these_correct_start_or_end": 176,
+   "strict": {
+    "p": 0.3652664217026452,
+    "r": 0.1930396168601534,
+    "f1": 0.2197353972065487
+   },
+   "tolerant": {
+    "p": 0.4361245867820999,
+    "r": 0.36652096129431927,
+    "f1": 0.35013283289047514
+   },
+   "start_or_end": {
+    "p": 0.4361245867820999,
+    "r": 0.36652096129431927,
+    "f1": 0.35013283289047514
+   }
+  },
+  {
+   "model": "qwen2.5-coder-14b",
+   "prompt": "project",
+   "answers": 4100,
+   "no_tag": 3222,
+   "no_tag_starts_yes": 258,
+   "no_tag_starts_no": 2964,
+   "no_tag_neither": 0,
+   "cut_at_limit": 0,
+   "no_tag_other_ends_yes": 0,
+   "no_tag_other_ends_no": 0,
+   "no_tag_unreadable": 0,
+   "links_added_by_tolerant": 258,
+   "of_these_correct": 165,
+   "links_added_by_start_or_end": 258,
+   "of_these_correct_start_or_end": 165,
+   "strict": {
+    "p": 0.4250704907365841,
+    "r": 0.17216559760500555,
+    "f1": 0.21324245328251962
+   },
+   "tolerant": {
+    "p": 0.5036212086398066,
+    "r": 0.35324283580527793,
+    "f1": 0.36065465389824125
+   },
+   "start_or_end": {
+    "p": 0.5036212086398066,
+    "r": 0.35324283580527793,
+    "f1": 0.36065465389824125
+   }
+  },
+  {
+   "model": "qwen2.5-coder-14b",
+   "prompt": "examples",
+   "answers": 4100,
+   "no_tag": 1869,
+   "no_tag_starts_yes": 1,
+   "no_tag_starts_no": 1868,
+   "no_tag_neither": 0,
+   "cut_at_limit": 0,
+   "no_tag_other_ends_yes": 0,
+   "no_tag_other_ends_no": 0,
+   "no_tag_unreadable": 0,
+   "links_added_by_tolerant": 1,
+   "of_these_correct": 1,
+   "links_added_by_start_or_end": 1,
+   "of_these_correct_start_or_end": 1,
+   "strict": {
+    "p": 0.5698785060487188,
+    "r": 0.27526476522776244,
+    "f1": 0.32235229385979836
+   },
+   "tolerant": {
+    "p": 0.5707394153842044,
+    "r": 0.27676626672926397,
+    "f1": 0.32346685360869754
+   },
+   "start_or_end": {
+    "p": 0.5707394153842044,
+    "r": 0.27676626672926397,
+    "f1": 0.32346685360869754
+   }
+  },
+  {
+   "model": "llama3.1-8b",
+   "prompt": "baseline",
+   "answers": 4100,
+   "no_tag": 682,
+   "no_tag_starts_yes": 0,
+   "no_tag_starts_no": 0,
+   "no_tag_neither": 682,
+   "cut_at_limit": 47,
+   "no_tag_other_ends_yes": 157,
+   "no_tag_other_ends_no": 471,
+   "no_tag_unreadable": 54,
+   "links_added_by_tolerant": 0,
+   "of_these_correct": 0,
+   "links_added_by_start_or_end": 157,
+   "of_these_correct_start_or_end": 28,
+   "strict": {
+    "p": 0.20461310793651905,
+    "r": 0.4674750606295472,
+    "f1": 0.26027441693743225
+   },
+   "tolerant": {
+    "p": 0.20461310793651905,
+    "r": 0.4674750606295472,
+    "f1": 0.26027441693743225
+   },
+   "start_or_end": {
+    "p": 0.20628631541184664,
+    "r": 0.49151899355414613,
+    "f1": 0.2652874050731251
+   }
+  },
+  {
+   "model": "llama3.1-8b",
+   "prompt": "definition",
+   "answers": 4100,
+   "no_tag": 198,
+   "no_tag_starts_yes": 0,
+   "no_tag_starts_no": 0,
+   "no_tag_neither": 198,
+   "cut_at_limit": 33,
+   "no_tag_other_ends_yes": 15,
+   "no_tag_other_ends_no": 132,
+   "no_tag_unreadable": 51,
+   "links_added_by_tolerant": 0,
+   "of_these_correct": 0,
+   "links_added_by_start_or_end": 15,
+   "of_these_correct_start_or_end": 2,
+   "strict": {
+    "p": 0.29184193323954827,
+    "r": 0.4065421573284662,
+    "f1": 0.3126316332628299
+   },
+   "tolerant": {
+    "p": 0.29184193323954827,
+    "r": 0.4065421573284662,
+    "f1": 0.3126316332628299
+   },
+   "start_or_end": {
+    "p": 0.29041822200043865,
+    "r": 0.4094620985462798,
+    "f1": 0.31256125231035464
+   }
+  },
+  {
+   "model": "llama3.1-8b",
+   "prompt": "summary",
+   "answers": 4100,
+   "no_tag": 1037,
+   "no_tag_starts_yes": 0,
+   "no_tag_starts_no": 0,
+   "no_tag_neither": 1037,
+   "cut_at_limit": 33,
+   "no_tag_other_ends_yes": 221,
+   "no_tag_other_ends_no": 779,
+   "no_tag_unreadable": 37,
+   "links_added_by_tolerant": 0,
+   "of_these_correct": 0,
+   "links_added_by_start_or_end": 221,
+   "of_these_correct_start_or_end": 45,
+   "strict": {
+    "p": 0.21633079350899154,
+    "r": 0.41991635483772394,
+    "f1": 0.25703464542664495
+   },
+   "tolerant": {
+    "p": 0.21633079350899154,
+    "r": 0.41991635483772394,
+    "f1": 0.25703464542664495
+   },
+   "start_or_end": {
+    "p": 0.2202198219736028,
+    "r": 0.4590971174689953,
+    "f1": 0.26739511546493966
+   }
+  },
+  {
+   "model": "llama3.1-8b",
+   "prompt": "project",
+   "answers": 4100,
+   "no_tag": 316,
+   "no_tag_starts_yes": 4,
+   "no_tag_starts_no": 0,
+   "no_tag_neither": 312,
+   "cut_at_limit": 29,
+   "no_tag_other_ends_yes": 143,
+   "no_tag_other_ends_no": 124,
+   "no_tag_unreadable": 45,
+   "links_added_by_tolerant": 4,
+   "of_these_correct": 2,
+   "links_added_by_start_or_end": 147,
+   "of_these_correct_start_or_end": 23,
+   "strict": {
+    "p": 0.19834188594543337,
+    "r": 0.47472143744114137,
+    "f1": 0.2544191064272453
+   },
+   "tolerant": {
+    "p": 0.19849135778019364,
+    "r": 0.4766255154321759,
+    "f1": 0.2548934936610835
+   },
+   "start_or_end": {
+    "p": 0.20154597100517413,
+    "r": 0.5052116408730655,
+    "f1": 0.26066726591065076
+   }
+  },
+  {
+   "model": "llama3.1-8b",
+   "prompt": "examples",
+   "answers": 4100,
+   "no_tag": 1,
+   "no_tag_starts_yes": 0,
+   "no_tag_starts_no": 0,
+   "no_tag_neither": 1,
+   "cut_at_limit": 1,
+   "no_tag_other_ends_yes": 0,
+   "no_tag_other_ends_no": 0,
+   "no_tag_unreadable": 1,
+   "links_added_by_tolerant": 0,
+   "of_these_correct": 0,
+   "links_added_by_start_or_end": 0,
+   "of_these_correct_start_or_end": 0,
+   "strict": {
+    "p": 0.3492184660123591,
+    "r": 0.112724380254445,
+    "f1": 0.15813566086072167
+   },
+   "tolerant": {
+    "p": 0.3492184660123591,
+    "r": 0.112724380254445,
+    "f1": 0.15813566086072167
+   },
+   "start_or_end": {
+    "p": 0.3492184660123591,
+    "r": 0.112724380254445,
+    "f1": 0.15813566086072167
+   }
+  },
+  {
+   "model": "llama3.1-8b",
+   "prompt": "definition+summary",
+   "answers": 4100,
+   "no_tag": 295,
+   "no_tag_starts_yes": 0,
+   "no_tag_starts_no": 0,
+   "no_tag_neither": 295,
+   "cut_at_limit": 28,
+   "no_tag_other_ends_yes": 16,
+   "no_tag_other_ends_no": 241,
+   "no_tag_unreadable": 38,
+   "links_added_by_tolerant": 0,
+   "of_these_correct": 0,
+   "links_added_by_start_or_end": 16,
+   "of_these_correct_start_or_end": 6,
+   "strict": {
+    "p": 0.31608939333658437,
+    "r": 0.3723703814823148,
+    "f1": 0.3115015336313798
+   },
+   "tolerant": {
+    "p": 0.31608939333658437,
+    "r": 0.3723703814823148,
+    "f1": 0.3115015336313798
+   },
+   "start_or_end": {
+    "p": 0.31708773875355595,
+    "r": 0.37901541689700796,
+    "f1": 0.3142417564497765
+   }
+  }
+ ],
+ "verification": [
+  {
+   "model": "qwen2.5-coder-14b",
+   "prompt": "baseline + verification",
+   "strict_verified": {
+    "p": 0.49123346874318047,
+    "r": 0.17085438815318554,
+    "f1": 0.21973809516648096
+   },
+   "unverified_links_tolerant_would_add": 195,
+   "of_these_correct": 132,
+   "unverified_links_start_or_end_would_add": 195,
+   "of_these_correct_start_or_end": 132
+  },
+  {
+   "model": "qwen2.5-coder-14b",
+   "prompt": "examples + verification",
+   "strict_verified": {
+    "p": 0.6371353396331094,
+    "r": 0.20863449017935604,
+    "f1": 0.2791201451838433
+   },
+   "unverified_links_tolerant_would_add": 1,
+   "of_these_correct": 1,
+   "unverified_links_start_or_end_would_add": 1,
+   "of_these_correct_start_or_end": 1
+  },
+  {
+   "model": "llama3.1-8b",
+   "prompt": "baseline + verification",
+   "strict_verified": {
+    "p": 0.20897026695752643,
+    "r": 0.38318105339381936,
+    "f1": 0.23816264933729986
+   },
+   "unverified_links_tolerant_would_add": 0,
+   "of_these_correct": 0,
+   "unverified_links_start_or_end_would_add": 157,
+   "of_these_correct_start_or_end": 28
+  },
+  {
+   "model": "llama3.1-8b",
+   "prompt": "definition+summary + verification",
+   "strict_verified": {
+    "p": 0.32773788022512207,
+    "r": 0.30714396172305514,
+    "f1": 0.2797756931529495
+   },
+   "unverified_links_tolerant_would_add": 0,
+   "of_these_correct": 0,
+   "unverified_links_start_or_end_would_add": 16,
+   "of_these_correct_start_or_end": 6
+  }
+ ]
+}
