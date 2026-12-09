@@ -1,0 +1,114 @@
+{
+ "qwen2.5-coder-14b": [
+  {
+   "model": "qwen2.5-coder-14b",
+   "prompt": "baseline",
+   "verified_links": 720,
+   "no_claims": 157,
+   "invalid_json": 0,
+   "empty_list": 157,
+   "no_claims_correct": 36,
+   "no_verification": {
+    "p": 0.40371521724173765,
+    "r": 0.22189483655718623,
+    "f1": 0.24852970655596288,
+    "links": 720
+   },
+   "frozen_rule": {
+    "p": 0.49123346874318047,
+    "r": 0.17085438815318554,
+    "f1": 0.21973809516648096,
+    "links": 405
+   },
+   "no_claims_kept": {
+    "p": 0.4237203818725558,
+    "r": 0.1947390961729537,
+    "f1": 0.2338249956011185,
+    "links": 562
+   }
+  },
+  {
+   "model": "qwen2.5-coder-14b",
+   "prompt": "examples",
+   "verified_links": 552,
+   "no_claims": 87,
+   "invalid_json": 0,
+   "empty_list": 87,
+   "no_claims_correct": 18,
+   "no_verification": {
+    "p": 0.5698785060487188,
+    "r": 0.27526476522776244,
+    "f1": 0.32235229385979836,
+    "links": 552
+   },
+   "frozen_rule": {
+    "p": 0.6371353396331094,
+    "r": 0.20863449017935604,
+    "f1": 0.2791201451838433,
+    "links": 327
+   },
+   "no_claims_kept": {
+    "p": 0.5866687147977471,
+    "r": 0.22747067141146696,
+    "f1": 0.2847085126128406,
+    "links": 414
+   }
+  }
+ ],
+ "llama3.1-8b": [
+  {
+   "model": "llama3.1-8b",
+   "prompt": "baseline",
+   "verified_links": 3162,
+   "no_claims": 1,
+   "invalid_json": 1,
+   "empty_list": 0,
+   "no_claims_correct": 0,
+   "no_verification": {
+    "p": 0.20461310793651905,
+    "r": 0.4674750606295472,
+    "f1": 0.26027441693743225,
+    "links": 3162
+   },
+   "frozen_rule": {
+    "p": 0.20897026695752643,
+    "r": 0.38318105339381936,
+    "f1": 0.23816264933729986,
+    "links": 2459
+   },
+   "no_claims_kept": {
+    "p": 0.2089543727493759,
+    "r": 0.38318105339381936,
+    "f1": 0.23814015217245393,
+    "links": 2460
+   }
+  },
+  {
+   "model": "llama3.1-8b",
+   "prompt": "definition+summary",
+   "verified_links": 1440,
+   "no_claims": 0,
+   "invalid_json": 0,
+   "empty_list": 0,
+   "no_claims_correct": 0,
+   "no_verification": {
+    "p": 0.31608939333658437,
+    "r": 0.3723703814823148,
+    "f1": 0.3115015336313798,
+    "links": 1440
+   },
+   "frozen_rule": {
+    "p": 0.32773788022512207,
+    "r": 0.30714396172305514,
+    "f1": 0.2797756931529495,
+    "links": 1098
+   },
+   "no_claims_kept": {
+    "p": 0.32773788022512207,
+    "r": 0.30714396172305514,
+    "f1": 0.2797756931529495,
+    "links": 1098
+   }
+  }
+ ]
+}

@@ -1,0 +1,58 @@
+{
+ "qwen2.5-coder-14b": [
+  {
+   "prompt": "baseline",
+   "comparison": "baseline__qwen2.5-coder-14b__colab-l4__test @ tau=0.2 vs baseline__qwen2.5-coder-14b__colab-l4__test",
+   "n": 183,
+   "changed": 92,
+   "average_f1_base": 0.24852970655596293,
+   "average_f1_other": 0.21973809516648093,
+   "mean_diff": -0.02658997235011923,
+   "median_diff": 0.0,
+   "p": 0.0031791097814639303,
+   "r": -0.3541374474053296,
+   "p_holm": 0.0031791097814639303
+  },
+  {
+   "prompt": "examples",
+   "comparison": "examples__qwen2.5-coder-14b__colab-l4__test @ tau=0.2 vs examples__qwen2.5-coder-14b__colab-l4__test",
+   "n": 183,
+   "changed": 96,
+   "average_f1_base": 0.3223522938597984,
+   "average_f1_other": 0.27912014518384337,
+   "mean_diff": -0.040761508972165475,
+   "median_diff": 0.0,
+   "p": 0.00014320424420030263,
+   "r": -0.44695017182130586,
+   "p_holm": 0.00028640848840060526
+  }
+ ],
+ "llama3.1-8b": [
+  {
+   "prompt": "baseline",
+   "comparison": "baseline__llama3.1-8b__colab-l4__test @ tau=0.2 vs baseline__llama3.1-8b__colab-l4__test",
+   "n": 183,
+   "changed": 140,
+   "average_f1_base": 0.26027441693743225,
+   "average_f1_other": 0.2381626493372999,
+   "mean_diff": -0.0245250772287911,
+   "median_diff": 0.0,
+   "p": 0.011979476245271773,
+   "r": -0.2447821681864235,
+   "p_holm": 0.011979476245271773
+  },
+  {
+   "prompt": "definition+summary",
+   "comparison": "definition+summary__llama3.1-8b__colab-l4__test @ tau=0.2 vs definition+summary__llama3.1-8b__colab-l4__test",
+   "n": 183,
+   "changed": 108,
+   "average_f1_base": 0.3115015336313798,
+   "average_f1_other": 0.2797756931529495,
+   "mean_diff": -0.03838675628435125,
+   "median_diff": 0.0,
+   "p": 4.397658881606719e-06,
+   "r": -0.509004417261298,
+   "p_holm": 8.795317763213438e-06
+  }
+ ]
+}

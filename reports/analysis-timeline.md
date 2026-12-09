@@ -36,3 +36,35 @@ The test slice itself is recorded in [`test-timeline.md`](test-timeline.md).
 - Verification costs little for Qwen (+18–27%), because Qwen accepts few links (29 and 21 links on the 12 requirements). It nearly doubles the time for Llama (+66–92%), because Llama accepts many more (197 and 101 links), and every accepted link is checked.
 - Since verification did not raise F1 on the test slice (RQ3), its extra time buys higher precision only.
 - Llama's answers change more between machines than Qwen's (77–92% vs 96–99% same decisions), as in RQ1. This goes into the threats to validity.
+
+## 2026-12-09: RQ3, verification within the same prompt, and links without claims
+
+**What was done** (decided on 9 Dec; both use the saved results, no new model calls)
+- New script `harness/extra_tests.py`, which reuses the test code of `analyze.py`.
+- Verification within the same prompt: per model, baseline vs baseline + verification, and best prompt vs best prompt + verification. Two-sided Wilcoxon on the F1 of each requirement (n = 183 requirements with gold links), Holm over the 2 comparisons of each model. This is a separate group of tests; the frozen tests against the baseline are unchanged.
+- Exploratory: the frozen rule removes a link for which the model gave no claims. Here those links are kept instead (τ = 0.2), to see how much of the recall loss comes only from missing claims. No test, numbers only.
+
+**Verification within the same prompt**
+
+| Model | Comparison | Requirements that changed | Average F1 without → with | Mean change in F1 per requirement | p | p (Holm) | Effect size r |
+|---|---|---|---|---|---|---|---|
+| Qwen | baseline | 92 of 183 | 0.249 → 0.220 | −0.027 | 0.0032 | 0.0032 | −0.35 |
+| Qwen | examples (best) | 96 of 183 | 0.322 → 0.279 | −0.041 | 0.00014 | 0.00029 | −0.45 |
+| Llama | baseline | 140 of 183 | 0.260 → 0.238 | −0.025 | 0.012 | 0.012 | −0.24 |
+| Llama | definition+summary (best) | 108 of 183 | 0.312 → 0.280 | −0.038 | 0.0000044 | 0.0000088 | −0.51 |
+
+The raw p-values of the two baseline rows are the same as in the frozen tests (`test-comparisons-<model>.json`); only the Holm correction differs, because the group is smaller.
+
+**Links without claims kept** (plain average over the three projects; P / R / F1)
+
+| Model | Prompt | Accepted links checked | Without claims | Of these, correct | No verification | Frozen rule (removed) | Kept instead |
+|---|---|---|---|---|---|---|---|
+| Qwen | baseline | 720 | 157 (all an empty list) | 36 | 0.404 / 0.222 / 0.249 | 0.491 / 0.171 / 0.220 | 0.424 / 0.195 / 0.234 |
+| Qwen | examples | 552 | 87 (all an empty list) | 18 | 0.570 / 0.275 / 0.322 | 0.637 / 0.209 / 0.279 | 0.587 / 0.227 / 0.285 |
+| Llama | baseline | 3,162 | 1 (answer not valid JSON) | 0 | 0.205 / 0.467 / 0.260 | 0.209 / 0.383 / 0.238 | 0.209 / 0.383 / 0.238 |
+| Llama | definition+summary | 1,440 | 0 | 0 | 0.316 / 0.372 / 0.312 | 0.328 / 0.307 / 0.280 | 0.328 / 0.307 / 0.280 |
+
+**What it shows**
+- Verification makes F1 significantly worse within every prompt of both models, including each model's best prompt. The 2×2 is now complete: verification raises precision but loses more recall, with or without prompt enrichment.
+- For Qwen, missing claims explain part of the recall loss: about half for the baseline (0.024 of 0.051) and about a quarter for examples (0.019 of 0.067). Even with those links kept, F1 stays below the unverified prompt.
+- For Llama, missing claims explain none of it: Llama gave claims for every link but one, so its recall loss comes from claims that the check judged not supported or that cite identifiers not found in the file. The RQ4 error coding looks at these cases.

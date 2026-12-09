@@ -1,6 +1,6 @@
 # How the project still matches the proposal
 
-Status: 18 November 2026 (RQ1 final, with two runs; dev passes done and choices frozen; test slice: Qwen done, Llama running). Proposal: [`proposal/CSI5187_Proposal_Singh_Rahul.pdf`](../proposal/CSI5187_Proposal_Singh_Rahul.pdf).
+Status: 9 December 2026 (RQ1 final, with two runs; dev passes done and choices frozen; test slice done for both models; laptop timing of RQ2/RQ3 done; RQ4 error coding in progress). Proposal: [`proposal/CSI5187_Proposal_Singh_Rahul.pdf`](../proposal/CSI5187_Proposal_Singh_Rahul.pdf).
 
 **Short answer:** the research design is the one in the proposal: same RQs, data, models, prompts, slices, metrics and tests.
 What changed is **where** RQ2 and RQ3 run (a rented GPU instead of our laptops). RQ1 ran on a laptop as planned, and once more on the GPU. The method did not change.
@@ -19,11 +19,13 @@ Each change below is stated, explained and backed by a measurement, and the fina
 | (not in the proposal) | Round-2 prompt combining the information types that helped on dev, with the rule fixed before pass 1 | Extension, see 2.3 |
 | RQ3: up to five atomic claims citing code identifiers; static identifier check; a factored check that sees only the cited code and not the requirement; keep a link if the supported share reaches τ | Implemented this way (`harness/verify.py`) | Matches |
 | 20% development / 80% test split per project; variants and τ chosen on dev, then frozen | Split fixed with seed 5187 before any RQ2 result; only dev has been run | Matches |
-| On test: each variant, verification and the 2×2 (baseline or best prompt, with or without verification) against the baseline; Wilcoxon signed-rank on per-requirement F1, two-sided, α = 0.05, Holm | Run this way (`harness/analyze.py test`): Qwen done 17 Nov (`harness/runs/test-comparisons-qwen2.5-coder-14b.json`), Llama running | Matches |
-| RQ4: up to 100 coded errors in three pools, Cohen's κ; runtime and tokens per requirement on a laptop, median and IQR | Errors from the RQ3 test outputs; tokens from the saved answers; runtime on the laptop: LiSSA's own prompts done (`rq1-laptop/timing.md`), RQ2/RQ3 sample still to run (see 2.1) | Matches once the laptop sample runs |
+| On test: each variant, verification and the 2×2 (baseline or best prompt, with or without verification) against the baseline; Wilcoxon signed-rank on per-requirement F1, two-sided, α = 0.05, Holm | Run this way (`harness/analyze.py test`), both models done 19 Nov (`harness/runs/test-comparisons-<model>.json`) | Matches |
+| (not in the proposal's list of tests) | Verification compared within the same prompt (baseline vs baseline + verification; best prompt vs best prompt + verification), as a separate group of 2 tests per model with its own Holm correction (`harness/extra_tests.py within-prompt`). Decided on 9 Dec, after the frozen tests were reported; the frozen tests are unchanged | Addition, completes the 2×2 |
+| (not in the proposal) | Exploratory: links for which the model gave no claims kept instead of removed (`harness/extra_tests.py no-claims-keep`). Descriptive only, no test | Inside RQ3/RQ4, exploratory |
+| RQ4: up to 100 coded errors in three pools, Cohen's κ; runtime and tokens per requirement on a laptop, median and IQR | Errors from the RQ3 test outputs; runtime and tokens on the laptop: LiSSA's own prompts (`rq1-laptop/timing.md`) and every RQ2/RQ3 test configuration on 12 test requirements, run on Rahul's MacBook Pro 8–9 Dec (`harness/runs/laptop-timing/timing.md`) | Runtime matches; error coding in progress |
 | Threats to validity following Runeson and Höst [9] | Running list kept; variability is measured (see 2.2) | On track |
 | Experiments on "a 24 GB Apple M5 laptop" / "our two laptops" | RQ1 on Rahul's laptop (the main result), plus a second run on a Google Colab L4 GPU; RQ2–RQ3 on the Colab L4; RQ4 timings on Rahul's laptop | RQ1 matches; RQ2–RQ3 changed hardware, see 2.1 |
-| Milestones: RQ1 by Nov 14, RQ2–RQ3 by Nov 28, analysis by Dec 5, report mid-December | RQ1 on the laptop finished Nov 17 (the Colab run Nov 15); RQ2–RQ3 dev done Nov 16; test: Qwen done Nov 17, Llama expected Nov 19 | RQ1 three days late, but RQ2–RQ3 did not wait for it (they started from the Colab run on Nov 15); on track otherwise |
+| Milestones: RQ1 by Nov 14, RQ2–RQ3 by Nov 28, analysis by Dec 5, report mid-December | RQ1 on the laptop finished Nov 17 (the Colab run Nov 15); RQ2–RQ3 dev done Nov 16; test done Nov 19; laptop timing Dec 9; RQ4 error coding Dec 9–11 | RQ1 three days late; RQ4 analysis about a week later than Dec 5; report still planned for mid-December |
 
 ## 2. The changes, with reasons
 
@@ -101,9 +103,9 @@ LiSSA's significance runs used five seeds. At temperature 0, the seed made no di
 
 ## 4. What must still happen for this to hold
 
-1. **RQ4 timing sample on Rahul's laptop** for the RQ2/RQ3 configurations, so that "runtime on a laptop" is measured on a laptop. LiSSA's own prompts are already timed from the laptop RQ1 run.
+1. **RQ4 timing sample on Rahul's laptop** for the RQ2/RQ3 configurations: done 9 Dec (`harness/runs/laptop-timing/timing.md`).
 2. **Freeze before test:** done 16 Nov, before any test-slice call ([`harness/FROZEN.md`](../harness/FROZEN.md)).
-3. **Run the test slice once**, with every variant, verification and the 2×2, and the Wilcoxon tests as planned: Qwen done 17 Nov, Llama running.
+3. **Run the test slice once**, with every variant, verification and the 2×2, and the Wilcoxon tests as planned: done 19 Nov for both models.
 4. **Teamwork as planned:** Rahul leads the evaluation scripts, statistics, laptop runs and the threats section; both code the RQ4 errors independently.
 5. **Score every RQ1–RQ3 result with LiSSA's strict rule**; use tolerant scores only in the RQ4 error analysis.
 6. **State all changes** in sections 2.1–2.5 in the report.

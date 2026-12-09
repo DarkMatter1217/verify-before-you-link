@@ -64,6 +64,17 @@ Claim verification lowered F1 at every τ for both models. Full tables: `harness
 
 Full tables, exact p-values and the stage-by-stage record: [`reports/test-timeline.md`](../reports/test-timeline.md) (last section).
 
+**RQ3, verification within the same prompt** (added 9 Dec as a separate group of tests; Holm over the 2 comparisons of each model; n = 183 requirements with gold links). Verification lowers F1 significantly for every prompt of both models:
+
+| Model | Prompt | F1 without → with verification | p (Holm) |
+|---|---|---|---|
+| Qwen2.5-Coder-14B | baseline | 0.249 → 0.220 | 0.003 |
+| Qwen2.5-Coder-14B | examples (best) | 0.322 → 0.279 | 0.0003 |
+| Llama-3.1-8B | baseline | 0.260 → 0.238 | 0.012 |
+| Llama-3.1-8B | definition+summary (best) | 0.312 → 0.280 | < 0.001 |
+
+**Exploratory: links without claims.** Qwen gave no claims for 157 of 720 accepted links (baseline) and 87 of 552 (examples); 36 and 18 of these were correct links. Keeping them instead of removing them wins back about half (baseline) and a quarter (examples) of the recall that verification loses, but F1 stays below the unverified prompt (0.234 vs 0.249; 0.285 vs 0.322). Llama almost always gave claims (1 link without claims in 4,602), so its recall loss comes from claims judged not supported. Files: `harness/runs/test-within-prompt.json`, `harness/runs/test-no-claims-keep.json` (`python3 harness/extra_tests.py within-prompt` / `no-claims-keep`).
+
 **RQ4, time per requirement on a laptop** (Rahul's MacBook Pro, M5 Pro, 24 GB, Ollama 0.40.14; the first 4 test requirements of each project, 12 in all; every answer asked fresh on the laptop; model loading left out). Median, with the middle half of the values (interquartile range) in brackets:
 
 | Model | Prompt only | With verification |
