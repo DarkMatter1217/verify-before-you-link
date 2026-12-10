@@ -4,7 +4,7 @@
 RQ2 and RQ3 must judge exactly the pairs LiSSA judged in RQ1, so this repeats LiSSA's retrieval exactly: whole files,
 bge-m3 vectors, cosine similarity computed as LiSSA computes it, sorted from most to least similar (ties keep LiSSA's
 order), top 20. The vectors come either from RQ1's saved LiSSA answers (same vectors, so the same pairs) or from
-Ollama on this machine (for trying things out before RQ1's files are here; ties at rank 20 may then differ slightly).
+Ollama on this machine (when RQ1's files are not available; ties at rank 20 may then differ slightly).
 
     python3 harness/retrieval.py --from-ollama                               # compute with bge-m3 here
     python3 harness/retrieval.py --from-lissa-cache path/to/cache-local-r2c  # use RQ1's saved vectors

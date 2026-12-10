@@ -14,7 +14,6 @@ Runs are ordered so that the first pass (one seed) is already a complete result 
 
 Usage (from anywhere; only the standard library is needed):
     python3 run_rq1_benchmark.py --dry-run      # plan only: calls neither Ollama nor LiSSA, writes nothing
-    python3 run_rq1_benchmark.py --smoke        # a few requirements per project: checks the wiring, prints an ETA
     python3 run_rq1_benchmark.py                # full RQ1; run the same command again to resume
     python3 run_rq1_benchmark.py --seeds 1      # stop after the first pass
     python3 run_rq1_benchmark.py --hours 6      # run in batches: stop after 6 hours, the same command continues
@@ -22,8 +21,8 @@ Usage (from anywhere; only the standard library is needed):
     python3 run_rq1_benchmark.py --report-only --run-id rq1-laptop --seeds 1 --cache-dir cache-local-r2c-laptop
                                                 # rebuild the laptop run's report from its own saved answers
 
-Outputs go to LiSSA-RATLR-V2/lissa/results-local/rq1/ (rq1-smoke/ for --smoke); rq1-report.md is rebuilt after every
-config. The answers are cached in cache-local-r2c/ (cache-local-smoke/). The GPT-4o results are only read.
+Outputs go to LiSSA-RATLR-V2/lissa/results-local/rq1/; rq1-report.md is rebuilt after every config.
+The answers are saved in cache-local-r2c/. The GPT-4o results are only read.
 
 Batches do not change the results: every LLM call is independent of the others, and a config that is stopped halfway
 is finished from its cached answers. Results only appear in the report once a config is complete.
@@ -67,7 +66,7 @@ TOP_K = 20
 # Dataset -> (requirements, code files, gold-standard links), as stated in the proposal
 PROJECTS = {"SMOS": (67, 100, 1044), "eTour_en": (58, 116, 308), "iTrust": (131, 226, 286)}
 PROMPT_LABELS = {"simple": "KISS", "reasoning": "CoT"}
-CACHE_ROOTS = {False: "cache-local-r2c", True: "cache-local-smoke"}
+CACHE_ROOT = "cache-local-r2c"
 
 
 def load_local_module(name):
@@ -322,28 +321,6 @@ def plan_runs(llms, seed_count, llm_ctx=None, embedding_ctx=EMBEDDING_NUM_CTX):
     return runs
 
 
-def shrink_to_smoke(runs, run_dir, requirements):
-    """Points the configs to a few linked requirements per project; the code side and retrieval stay as they are."""
-    for project in PROJECTS:
-        dataset = LISSA / "datasets" / "req2code" / project
-        target = run_dir / "datasets" / "req2code" / project
-        (target / "UC").mkdir(parents=True, exist_ok=True)
-        gold = [line.strip() for line in (dataset / "answer.csv").read_text().splitlines() if line.strip()]
-        linked = {line.split(",")[0] for line in gold}
-        chosen = [p for p in sorted((dataset / "UC").iterdir()) if p.stem in linked][:requirements]
-        for path in chosen:
-            shutil.copyfile(path, target / "UC" / path.name)
-        stems = {path.stem for path in chosen}
-        (target / "answer.csv").write_text("\n".join(l for l in gold if l.split(",")[0] in stems) + "\n")
-    for run in runs:
-        config, project = run["config"], run["project"]
-        relative = f"./{(run_dir / 'datasets' / 'req2code' / project).relative_to(LISSA)}"
-        config["source_artifact_provider"]["args"]["path"] = f"{relative}/UC"
-        config["gold_standard_configuration"]["path"] = f"{relative}/answer.csv"
-        config["cache_dir"] = f"./{CACHE_ROOTS[True]}/{pathlib.PurePath(config['cache_dir']).name}"
-        run["calls"] = requirements * TOP_K if run["llm"] else 0
-
-
 def print_plan(runs):
     for index, run in enumerate(runs, 1):
         seed = f"seed {run['seed']}" if run["seed"] else ""
@@ -525,7 +502,7 @@ def format_table(rows, scopes):
         cells = []
         for scope in scopes:
             row = index.get((approach, scope))
-            cells += [f"{row[m]:.3f}" if row else "—" for m in ("p", "r", "f1", "f2")]
+            cells += [f"{row[m]:.3f}" if row else "\u2014" for m in ("p", "r", "f1", "f2")]
         lines.append(f"| {approach} | " + " | ".join(cells) + " |")
     return "\n".join(lines)
 
@@ -536,15 +513,13 @@ def run_counts(rows):
     for approach in dict.fromkeys(row["approach"] for row in rows):
         project_rows = [index.get((approach, project)) for project in PROJECTS]
         counts = " | ".join(str(row["runs"]) if row else "0" for row in project_rows)
-        spread = " / ".join(f"{row['f1_sd']:.4f}" if row and not math.isnan(row["f1_sd"]) else "—" for row in project_rows)
+        spread = " / ".join(f"{row['f1_sd']:.4f}" if row and not math.isnan(row["f1_sd"]) else "\u2014" for row in project_rows)
         lines.append(f"| {approach} | {counts} | {spread} |")
     return "\n".join(lines)
 
 
-def integrity_checks(run_dir, smoke):
+def integrity_checks(run_dir):
     """Compares what LiSSA reports for each run with the numbers stated in the proposal."""
-    if smoke:
-        return ["- Dataset counts are not checked in a smoke run."]
     patterns = (r"# Source Artifacts: (\d+)", r"# Target Artifacts: (\d+)", r"# TraceLinks \(GS\): (\d+)")
     problems, candidates = [], {}
     for path in sorted(run_dir.glob("results-*.md")):
@@ -603,7 +578,7 @@ def model_table(run_dir):
             f"| {llm['probe']['fits']} | {embedding['model']} ({embedding['num_ctx']}, {embedding['gpu_fraction']:.0%}) "
             f"| {card['ollama_version']} |"
         )
-    # Every batch runs its own preflight, so this also shows an Ollama update between batches
+    # Each batch checks the models again, so an Ollama update between batches shows up here
     checks = [*run_dir.glob("preflight-*.json"), *run_dir.glob("logs/preflight-*.json")]
     versions = sorted({json.loads(path.read_text())["ollama_version"] for path in checks})
     if len(versions) > 1:
@@ -611,45 +586,7 @@ def model_table(run_dir):
     return "\n".join(lines) if len(lines) > 2 else "No preflight recorded yet."
 
 
-def seconds_per_call(run_dir, runs):
-    """Measured wall-clock seconds per LLM call for each series, from runs.tsv."""
-    seconds, finished = {}, set()
-    tsv = run_dir / "runs.tsv"
-    if tsv.exists():
-        for line in tsv.read_text().splitlines():
-            name, status, _, duration = line.split("\t")
-            # A config stopped by --hours has one row per batch
-            if status in ("OK", "PAUSED"):
-                seconds[name] = seconds.get(name, 0) + int(duration)
-            if status == "OK":
-                finished.add(name)
-    measured = {}
-    for run in runs:
-        if run["llm"] and run["name"] in finished:
-            total = measured.setdefault((run["llm"], run["prompt"]), [0, 0])
-            total[0] += seconds[run["name"]]
-            total[1] += run["calls"]
-    return {key: spent / calls for key, (spent, calls) in measured.items() if calls}
-
-
-def eta_lines(run_dir, runs, llms):
-    """Scales the smoke run's timing to the full benchmark."""
-    measured = seconds_per_call(run_dir, runs)
-    full_runs = plan_runs(llms, len(generator.SEEDS))
-    lines = ["| LLM | Prompt | s/call (measured) | Full calls | Hours |", "|---|---|---|---|---|"]
-    first, total = 0.0, 0.0
-    for (llm, prompt), rate in measured.items():
-        series = [run for run in full_runs if run["llm"] == llm and run["prompt"] == prompt]
-        calls = sum(run["calls"] for run in series)
-        lines.append(f"| {llm} | {prompt} | {rate:.1f} | {calls:,} | {rate * calls / 3600:.1f} |")
-        total += rate * calls / 3600
-        first += rate * sum(r["calls"] for r in series if r["prompt"] == "KISS" or r["seed"] == generator.SEEDS[0]) / 3600
-    if len(lines) > 2:
-        lines.append(f"\nEstimated total: **{total:.0f} h** for 5 CoT seeds, **{first:.0f} h** with `--seeds 1`.")
-    return lines
-
-
-def write_report(run_dir, runs, llms, smoke, cache_root=None):
+def write_report(run_dir, runs, llms, cache_root=None):
     local = local_results(run_dir)
     published = published_results()
     projects = list(PROJECTS)
@@ -664,9 +601,6 @@ def write_report(run_dir, runs, llms, smoke, cache_root=None):
 
     rows = sorted(rows, key=order)
     parts = ["# RQ1: LiSSA with local LLMs vs. the published results", ""]
-    if smoke:
-        parts += ["> **Smoke test on a few requirements. These numbers only show that the pipeline works; they are not"
-                  " results.**", ""]
     parts += [
         f"Generated {datetime.datetime.now():%Y-%m-%d %H:%M}. {progress_line(runs, run_dir)}",
         "",
@@ -696,9 +630,9 @@ def write_report(run_dir, runs, llms, smoke, cache_root=None):
         "",
         "## Validity checks",
         "",
-        *integrity_checks(run_dir, smoke),
+        *integrity_checks(run_dir),
         "",
-        *answer_checks(llms, cache_root or LISSA / CACHE_ROOTS[smoke]),
+        *answer_checks(llms, cache_root or LISSA / CACHE_ROOT),
         "",
         "## Models and hardware evidence",
         "",
@@ -711,8 +645,6 @@ def write_report(run_dir, runs, llms, smoke, cache_root=None):
         " `LiSSA-RATLR-V2/lissa/results-r2c/`.",
         "",
     ]
-    if smoke:
-        parts[4:4] = ["## Estimated duration of the full benchmark", "", *eta_lines(run_dir, runs, llms), ""]
     (run_dir / "rq1-report.md").write_text("\n".join(parts))
     with open(run_dir / "rq1-results.csv", "w", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=["approach", "project", "runs", "p", "r", "f1", "f1_sd", "f2"],
@@ -724,7 +656,7 @@ def write_report(run_dir, runs, llms, smoke, cache_root=None):
 # --- Main ----------------------------------------------------------------------------------------------------------
 
 
-def dry_run(runs, run_dir, smoke, args):
+def dry_run(runs, run_dir, args):
     home = find_java_21()
     echo(f"Java 21:   {home or 'NOT FOUND (brew install openjdk@21)'}")
     echo(f"Jar:       {'up to date' if jar_is_current() else 'will be rebuilt (mvn -DskipTests package)'}")
@@ -735,11 +667,8 @@ def dry_run(runs, run_dir, smoke, args):
     echo(f"Datasets:  {f'hidden files that LiSSA would load: {hidden}' if hidden else 'no hidden files in UC/ or CC/'}")
     echo(f"Power:     {'ON BATTERY: plug in before a real run' if on_battery() else 'on AC'}")
     echo(f"Output:    {run_dir}")
-    echo(f"Cache:     {LISSA / CACHE_ROOTS[smoke]}")
+    echo(f"Cache:     {LISSA / CACHE_ROOT}")
     echo(f"Batches:   {f'stops after {args.hours:g} h; the same command continues' if args.hours else 'runs until finished'}")
-    if smoke:
-        for run in runs:
-            run["calls"] = args.smoke_requirements * TOP_K if run["llm"] else 0
     echo("Plan:")
     print_plan(runs)
 
@@ -748,8 +677,6 @@ def main():
     global driver_log
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--dry-run", action="store_true", help="show the plan; calls neither Ollama nor LiSSA")
-    parser.add_argument("--smoke", action="store_true", help="only a few requirements per project, with an ETA")
-    parser.add_argument("--smoke-requirements", type=int, default=2, help="requirements per project in --smoke")
     parser.add_argument("--report-only", action="store_true", help="rebuild rq1-report.md from the results so far")
     parser.add_argument("--llm", action="append", choices=LLMS, help="only this LLM, e.g. one LLM per laptop (default: both)")
     parser.add_argument("--seeds", type=int, default=5, choices=range(1, 6), help="CoT seeds (default: 5, as in LiSSA)")
@@ -757,7 +684,7 @@ def main():
     parser.add_argument("--retries", type=int, default=2, help="re-runs of a failed config, resuming from the cache")
     parser.add_argument("--allow-partial-gpu", action="store_true", help="accept models not fully on the GPU")
     parser.add_argument("--ollama-url", default="http://127.0.0.1:11434")
-    parser.add_argument("--run-id", help="output folder name (default: rq1, or rq1-smoke with --smoke)")
+    parser.add_argument("--run-id", help="output folder name (default: rq1)")
     parser.add_argument("--cache-dir", help="with --report-only: the folder of saved answers to read "
                         "(the laptop run's answers are in cache-local-r2c-laptop)")
     args = parser.parse_args()
@@ -768,26 +695,23 @@ def main():
         parser.error("--hours must be greater than 0")
     deadline = time.monotonic() + args.hours * 3600 if args.hours else None
 
-    run_dir = LISSA / "results-local" / (args.run_id or ("rq1-smoke" if args.smoke else "rq1"))
-    seed_count = 1 if args.smoke else args.seeds
-    runs = plan_runs(args.llm, seed_count)
+    run_dir = LISSA / "results-local" / (args.run_id or "rq1")
+    runs = plan_runs(args.llm, args.seeds)
 
     if args.dry_run:
-        dry_run(runs, run_dir, args.smoke, args)
+        dry_run(runs, run_dir, args)
         return
     if args.report_only:
         if not run_dir.is_dir():
             sys.exit(f"{run_dir} does not exist yet.")
-        if args.smoke:
-            shrink_to_smoke(runs, run_dir, args.smoke_requirements)
-        write_report(run_dir, runs, args.llm, args.smoke, LISSA / args.cache_dir if args.cache_dir else None)
+        write_report(run_dir, runs, args.llm, LISSA / args.cache_dir if args.cache_dir else None)
         echo(progress_line(runs, run_dir))
         echo(f"Report: {run_dir / 'rq1-report.md'}")
         return
 
     (run_dir / "logs").mkdir(parents=True, exist_ok=True)
     (run_dir / "configs").mkdir(exist_ok=True)
-    (LISSA / CACHE_ROOTS[args.smoke]).mkdir(exist_ok=True)
+    (LISSA / CACHE_ROOT).mkdir(exist_ok=True)
     driver_log = open(run_dir / "driver.log", "a")
     echo(f"\n=== {datetime.datetime.now():%Y-%m-%d %H:%M:%S} {' '.join(sys.argv[1:]) or '(full RQ1)'}")
     keep_awake()
@@ -811,9 +735,7 @@ def main():
     write_provenance(run_dir, java_home)
 
     llm_ctx = {llm: card["llm"]["num_ctx"] for llm, card in cards.items()}
-    runs = plan_runs(args.llm, seed_count, llm_ctx, next(iter(cards.values()))["embedding"]["num_ctx"])
-    if args.smoke:
-        shrink_to_smoke(runs, run_dir, args.smoke_requirements)
+    runs = plan_runs(args.llm, args.seeds, llm_ctx, next(iter(cards.values()))["embedding"]["num_ctx"])
     echo("Plan:")
     print_plan(runs)
 
@@ -828,21 +750,19 @@ def main():
             if status == "FAILED":
                 failed.append(run["name"])
             if status != "DONE":
-                write_report(run_dir, runs, args.llm, args.smoke)
+                write_report(run_dir, runs, args.llm)
     except KeyboardInterrupt:
-        write_report(run_dir, runs, args.llm, args.smoke)
+        write_report(run_dir, runs, args.llm)
         echo(f"\nInterrupted. {progress_line(runs, run_dir)}\n{pace_line(runs, run_dir, answered_before, started)}")
         sys.exit(f"Answers so far are cached; run the same command again to resume. Run folder: {run_dir}")
 
-    write_report(run_dir, runs, args.llm, args.smoke)
+    write_report(run_dir, runs, args.llm)
     echo(f"\nReport: {run_dir / 'rq1-report.md'}")
     echo(progress_line(runs, run_dir))
     if paused:
         echo(f"The {args.hours:g} h limit is reached and the answers so far are saved. It is safe to shut down.")
         echo(pace_line(runs, run_dir, answered_before, started))
         echo("Run the same command again to continue.")
-    if args.smoke and not paused:
-        echo("\n".join(eta_lines(run_dir, runs, args.llm)))
     if failed:
         sys.exit(f"{len(failed)} config(s) failed: {', '.join(failed)}\nRun the same command again to retry them.")
 

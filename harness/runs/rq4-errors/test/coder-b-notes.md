@@ -1,6 +1,6 @@
 # Test sample: doubtful cases and how the codes were settled
 
-Both coders coded the 100 test errors with codebook version 2, which was frozen before either of them started. Coder B worked in four parts of 25 errors, each time from the codebook and that part's evidence sheets only, and never saw coder A's codes. Coder A finished all 100 codes before opening coder B's label files. One exception: coder A read coder B's short summary notes for 20 errors before coding them (listed in `notes-seen-first.txt`); `agreement.md` gives κ with and without them, and it is 0.94 both ways.
+Both coders coded the 100 test errors with codebook version 2, which was frozen before either of them started. Coder B worked in four parts of 25 errors, each time from the codebook and that part's evidence sheets only, and never saw coder A's codes. Coder A finished all 100 codes before opening coder B's label files. One exception: coder A read coder B's short summary notes for 20 errors before coding them (listed in `notes-seen-first.txt`); `agreement.md` gives kappa with and without them, and it is 0.94 both ways.
 
 ## How sure the coders were
 

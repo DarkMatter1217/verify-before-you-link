@@ -72,7 +72,7 @@ def summary(pair):
 BASE_VARIANTS = {"baseline": baseline, "definition": definition, "summary": summary, "project": project,
                  "examples": examples}
 
-# Round 2: several kinds of information in one prompt, in the order of the single variants
+# Combinations: several kinds of information in one prompt, in the order of the single variants
 PARTS = ("definition", "project", "examples", "summary")
 _INFORMATION = {
     "definition": lambda pair: ("Definition", prompt_text("definition.txt")),

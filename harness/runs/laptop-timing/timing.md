@@ -3,7 +3,7 @@
 - **Machine:** Apple M5 Pro, 24 GB, macOS 27.2.1; Ollama 0.40.14.
 - **Calls asked:** 2026-12-08T19:20:10 to 2026-12-09T13:26:29, one at a time.
 - **Sample:** the first 4 test requirements of each project, 12 in all, 240 candidate pairs: SMOS SMOS1, SMOS10, SMOS11, SMOS14; eTour_en UC1, UC10, UC11, UC14; iTrust UC10E1, UC10E2, UC10S2, UC11E1.
-- **Configurations:** the frozen choices of `harness/FROZEN.md`: every prompt that ran on the test slice, and claim verification of the baseline and of each model's best prompt (strict parsing).
+- **Configurations:** the frozen choices of `harness/test-slice-setup.md`: every prompt that ran on the test slice, and claim verification of the baseline and of each model's best prompt (strict parsing).
 
 How the times are measured:
 - Every answer was asked on this Mac for this measurement (cache `harness/cache/<model>__apple-m5-pro-timing.jsonl`); nothing comes from Colab, RQ1 or another machine.

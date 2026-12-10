@@ -23,7 +23,7 @@ import variants
 
 MAX_REQUIREMENT_CHARS = 1000
 MAX_CODE_CHARS = 1500
-CHARS_PER_TOKEN = 3.5  # the pilot measured 4.0-5.0 characters per token; 3.5 leaves a safety margin
+CHARS_PER_TOKEN = 3.5  # our prompts have 4.0-5.0 characters per token in Ollama; 3.5 leaves a safety margin
 ANSWER_RESERVE = 1024  # tokens kept free for the answer, as in RQ1
 
 

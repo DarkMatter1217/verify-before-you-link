@@ -7,8 +7,9 @@ Only three parts of each original configuration change:
   * cache_dir:         ./cache-r2c/...                         -> ./cache-local-r2c/...  (GPT-4o caches stay untouched)
 Datasets, preprocessing, top-20 retrieval, aggregation, postprocessing, seeds and the prompt are copied as they are.
 
-For req2code, one retrieval-only configuration per project is added (mock classifier, like the original
-*_artifact_artifact_no_llm.json runs); its recall is the ceiling of the retrieval step.
+For req2code, one retrieval-only configuration per project is added (LiSSA's 'mock' classifier, which accepts
+every retrieved pair, as in the original *_artifact_artifact_no_llm.json runs); its recall is the highest recall the
+LLM runs can reach.
 
 Run from LiSSA-RATLR-V2/lissa:
     python3 local/generate_configs_local.py --llm qwen2.5-coder:14b --embedding bge-m3
@@ -27,7 +28,8 @@ TASKS = {
     "req2code": ("configs/req2code-significance", "./cache-r2c/", "./cache-local-r2c/"),
     "doc2code": ("configs/doc2code-significance", "./cache-d2c/", "./cache-local-d2c/"),
 }
-# As in run-experiments.sh: the Dronology code may not be redistributed, so its configurations cannot run.
+# As in the replication package's run-experiments.sh: the Dronology code may not be redistributed,
+# so its configurations cannot run.
 EXCLUDED_DATASETS = ("dronology-dd", "dronology-re")
 # Seed order of the original significance runs (generate_configs_*_significance.py).
 SEEDS = ["133742243", "35418170", "83939039", "-102959883", "-294857830"]

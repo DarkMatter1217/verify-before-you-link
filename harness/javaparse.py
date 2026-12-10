@@ -81,7 +81,7 @@ def _head(source, node, body):
 
 
 def parse(content):
-    source = content.lstrip("﻿").encode("utf-8")
+    source = content.lstrip("\ufeff").encode("utf-8")
     tree = _PARSER.parse(source)
     types = []
 

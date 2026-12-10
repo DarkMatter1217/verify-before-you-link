@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """RQ4: the error sample, the evidence sheets for coding it, and the agreement between the two coders.
 
-Errors come from each model's best prompt (FROZEN.md) with claim verification at tau = 0.2, strict parsing.
+Errors come from each model's best prompt (test-slice-setup.md) with claim verification at tau = 0.2, strict parsing.
 Only links the model accepted can be verified, so there are three groups of errors:
   K  false link kept:    accepted, not in the gold standard, kept by verification (share >= tau)
   R  false link removed: accepted, not in the gold standard, removed by verification (share < tau)
@@ -15,8 +15,8 @@ seed. If a group has fewer errors than that, all of it is taken and the rest is 
     python3 harness/error_sample.py results --out DIR        # counts of the final codes
     python3 harness/error_sample.py names   --out DIR        # cited names of all claims (no judgement needed)
 
-Files in DIR: sample.csv, sheets-<model>.md, labels-coder-a.csv, labels-coder-b.csv, labels-final.csv,
-agreement.md, results.md. The codebook is DIR/codebook.md.
+Files in DIR: sample.csv, evidence-sheets-<model>.md, labels-coder-a.csv, labels-coder-b.csv, labels-final.csv,
+agreement.md, final-codes.md. The codebook is DIR/codebook.md.
 """
 
 import argparse
@@ -32,7 +32,7 @@ import lissa_compat as lc
 
 RUNS = lc.HARNESS / "runs"
 TAU = 0.2
-BEST = {"qwen2.5-coder-14b": "examples", "llama3.1-8b": "definition+summary"}  # FROZEN.md
+BEST = {"qwen2.5-coder-14b": "examples", "llama3.1-8b": "definition+summary"}  # test-slice-setup.md
 SHORT = {"qwen2.5-coder-14b": "QW", "llama3.1-8b": "LL"}
 GROUPS = [("K", "false link kept"), ("R", "false link removed"), ("L", "correct link lost")]
 SHARES = {"K": 17, "R": 17, "L": 16}  # of 50 per model
@@ -193,8 +193,8 @@ def cmd_sheets(args):
                     lines += ["   - Code the checker was shown:", "", "```java", cut(element, TEXT_LIMIT["element"]), "```"]
                 lines.append("")
             lines += ["---", ""]
-        (out / f"sheets-{model}.md").write_text("\n".join(lines), encoding="utf-8")
-        print(f"Wrote {out / f'sheets-{model}.md'}")
+        (out / f"evidence-sheets-{model}.md").write_text("\n".join(lines), encoding="utf-8")
+        print(f"Wrote {out / f'evidence-sheets-{model}.md'}")
 
 
 def name_kind(identifier, file_text, project_names, java):
@@ -250,8 +250,8 @@ def cmd_names(args):
                 detail = ", ".join(f"{v} {c}" for (k, v), c in sorted(verdicts.items(), key=lambda x: -x[1]) if k == kind)
                 lines.append(f"| {kind} | {n} | {n / total:.0%} | {detail} |")
             lines.append("")
-    (out / "names.md").write_text("\n".join(lines), encoding="utf-8")
-    (out / "names.json").write_text(json.dumps(result, indent=1) + "\n")
+    (out / "cited-names.md").write_text("\n".join(lines), encoding="utf-8")
+    (out / "cited-names.json").write_text(json.dumps(result, indent=1) + "\n")
     print("\n".join(lines))
 
 
@@ -338,7 +338,7 @@ def cmd_results(args):
             per_model = [sum(1 for i in subset if i["model"] == m and final[i["item"]]["code"] == code) for m in BEST]
             lines.append(f"| {code} | " + " | ".join(str(c) for c in per_model) + f" | {total} |")
         lines.append("")
-    (out / "results.md").write_text("\n".join(lines), encoding="utf-8")
+    (out / "final-codes.md").write_text("\n".join(lines), encoding="utf-8")
     print("\n".join(lines))
 
 

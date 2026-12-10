@@ -1,9 +1,9 @@
 # Results: where they are
 
 The results stay where the code writes them, so every script works on them in place. This page is the index.
-State: 9 December 2026. RQ1 is final (two runs). RQ2/RQ3 are complete on the dev and test slices for both models. The laptop timing of RQ2/RQ3 (for RQ4) is in. The RQ4 error coding is done (agreement between the two coders: Cohen's κ = 0.94).
+All runs are complete: RQ1 (two runs), RQ2/RQ3 on the dev and test slices for both models, the laptop timing (RQ4) and the RQ4 error coding.
 
-**RQ1 has two runs.** The main result is the run on Rahul's laptop (MacBook Pro, M5 Pro, 24 GB; Ollama 0.40.14), as the proposal planned. The second run, on a Colab L4 GPU (Ollama 0.40.2), shows how much a repeat run differs; RQ2 and RQ3 use its candidate pairs. The two runs agree to within 0.008 average F1: [`reports/rq1-laptop-vs-colab.md`](../reports/rq1-laptop-vs-colab.md).
+**RQ1 has two runs.** The main result is the run on Rahul's laptop (MacBook Pro, M5 Pro, 24 GB; Ollama 0.40.14), as the proposal planned. The second run, on a Colab L4 GPU (Ollama 0.40.2), shows how much a repeat run differs; RQ2 and RQ3 use its candidate pairs. The two runs agree to within 0.008 average F1: [`rq1-laptop-vs-colab.md`](../LiSSA-RATLR-V2/lissa/results-local/rq1-laptop-vs-colab.md) (made by `python3 harness/compare_rq1_runs.py`).
 
 | What | Location |
 |---|---|
@@ -19,16 +19,16 @@ State: 9 December 2026. RQ1 is final (two runs). RQ2/RQ3 are complete on the dev
 | RQ2/RQ3 prompt texts (frozen 14 Nov) | `harness/prompts/` |
 | RQ2/RQ3 runs on dev (decisions, links, metrics, settings) | `harness/runs/<variant>__<model>__colab-l4__dev/` |
 | RQ2/RQ3 pipeline log | [`harness/runs/pipeline-dev.log`](../harness/runs/pipeline-dev.log) |
-| RQ2/RQ3 runs on test | `harness/runs/<variant>__<model>__colab-l4__test/`, comparisons in `harness/runs/test-comparisons-<model>.json`, log in `harness/runs/pipeline-test.log`, stages in [`reports/test-timeline.md`](../reports/test-timeline.md) |
+| RQ2/RQ3 runs on test | `harness/runs/<variant>__<model>__colab-l4__test/`, comparisons in `harness/runs/test-comparisons-<model>.json`, log in `harness/runs/pipeline-test.log` |
 | RQ2/RQ3 saved answers (every prompt's answer, with timing and token counts) | `harness/cache/<model>__colab-l4.jsonl` |
-| RQ2/RQ3 time per requirement on a laptop (for RQ4): run on Rahul's MacBook Pro (M5 Pro, 24 GB; Ollama 0.40.14), 8–9 Dec, every test configuration on 12 test requirements | [`harness/runs/laptop-timing/timing.md`](../harness/runs/laptop-timing/timing.md); per call and per requirement in `calls.csv` and `requirements.csv`; saved answers in `answers/`; script `harness/laptop_timing.py` |
-| RQ3 extra tests (verification within the same prompt; links without claims) and RQ4 missing-tag cost | `harness/runs/test-within-prompt.json`, `harness/runs/test-no-claims-keep.json`, [`harness/runs/test-missing-tag.md`](../harness/runs/test-missing-tag.md); stages in [`reports/analysis-timeline.md`](../reports/analysis-timeline.md) |
-| RQ4 error types: codebook, 20-error pilot on dev, 100 test errors coded by two coders, agreement, final codes | [`harness/runs/rq4-errors/codebook.md`](../harness/runs/rq4-errors/codebook.md), `harness/runs/rq4-errors/pilot-dev/`, [`.../test/agreement.md`](../harness/runs/rq4-errors/test/agreement.md), [`.../test/results.md`](../harness/runs/rq4-errors/test/results.md), [`.../test/coder-b-notes.md`](../harness/runs/rq4-errors/test/coder-b-notes.md), [`.../test/names.md`](../harness/runs/rq4-errors/test/names.md); script `harness/error_sample.py` |
+| RQ2/RQ3 time per requirement on a laptop (for RQ4): run on Rahul's MacBook Pro (M5 Pro, 24 GB; Ollama 0.40.14), 8 to 9 Dec, every test configuration on 12 test requirements | [`harness/runs/laptop-timing/timing.md`](../harness/runs/laptop-timing/timing.md); per call and per requirement in `calls.csv` and `requirements.csv`; saved answers in `answers/`; script `harness/laptop_timing.py` |
+| RQ3 extra tests (verification within the same prompt; links without claims) and RQ4 missing-tag cost | `harness/runs/test-within-prompt.json`, `harness/runs/test-no-claims-keep.json`, [`harness/runs/test-missing-tag.md`](../harness/runs/test-missing-tag.md) |
+| RQ4 error types: codebook, 20-error pilot on dev, 100 test errors coded by two coders, agreement, final codes | [`harness/runs/rq4-errors/codebook.md`](../harness/runs/rq4-errors/codebook.md), `harness/runs/rq4-errors/pilot-dev/`, [`.../test/agreement.md`](../harness/runs/rq4-errors/test/agreement.md), [`.../test/final-codes.md`](../harness/runs/rq4-errors/test/final-codes.md), [`.../test/coder-b-notes.md`](../harness/runs/rq4-errors/test/coder-b-notes.md), [`.../test/cited-names.md`](../harness/runs/rq4-errors/test/cited-names.md); script `harness/error_sample.py` |
 | GPT-4o results used for comparison (LiSSA's own) | `LiSSA-RATLR-V2/lissa/results-r2c/`, `Evaluation-Req2Code.xlsx` |
 
 Each run folder has `metrics.md` (readable tables), `metrics.json`, `decisions.csv` (one row per candidate pair, with the model's answer) and `run.json` (model digest, settings, file hashes, time).
 
-## Main numbers so far
+## Main numbers
 
 **RQ1**, average F1 over SMOS, eTour and iTrust (published rows recomputed over the same three projects):
 
@@ -46,10 +46,10 @@ Each run folder has `metrics.md` (readable tables), `metrics.json`, `decisions.c
 | + summary | 0.167 | 0.285 |
 | + project | 0.156 | 0.268 |
 | + examples | **0.308** | 0.157 |
-| Round-2 combination | definition+examples 0.307 | **definition+summary 0.316** |
-| Best prompt + verification, τ = 0.2 | 0.267 | 0.265 |
+| Best combination | definition+examples 0.307 | **definition+summary 0.316** |
+| Best prompt + verification, tau = 0.2 | 0.267 | 0.265 |
 
-Claim verification lowered F1 at every τ for both models. Full tables: `harness/runs/*__dev/metrics.md` and `.../verify-strict/metrics.md`; the summary is at the end of `harness/runs/pipeline-dev.log`. The choices frozen for the test slice are in [`harness/FROZEN.md`](../harness/FROZEN.md).
+Claim verification lowered F1 at every tau for both models. Full tables: `harness/runs/*__dev/metrics.md` and `.../verify-strict/metrics.md`; the summary is at the end of `harness/runs/pipeline-dev.log`. The choices frozen for the test slice are in [`harness/test-slice-setup.md`](../harness/test-slice-setup.md).
 
 **RQ2/RQ3, test slice** (205 requirements), average F1 with LiSSA's strict rule; GPT-4o chain-of-thought on the same requirements: 0.352. Wilcoxon signed-rank test against the baseline, Holm-corrected within each model.
 
@@ -61,19 +61,19 @@ Claim verification lowered F1 at every τ for both models. Full tables: `harness
 | + project | 0.213 | no difference | 0.254 | no difference |
 | + examples | **0.322** (frozen best) | better, p 0.0002 | 0.158 | worse, p < 0.001 |
 | + definition+summary | | | **0.312** (frozen best) | better, p < 0.001 |
-| Baseline + verification, τ = 0.2 | 0.220 | worse, p 0.016 | 0.238 | worse, p 0.048 |
-| Best prompt + verification, τ = 0.2 | 0.279 | no difference | 0.280 | no difference |
+| Baseline + verification, tau = 0.2 | 0.220 | worse, p 0.016 | 0.238 | worse, p 0.048 |
+| Best prompt + verification, tau = 0.2 | 0.279 | no difference | 0.280 | no difference |
 
-Full tables, exact p-values and the stage-by-stage record: [`reports/test-timeline.md`](../reports/test-timeline.md) (last section).
+Exact p-values: `harness/runs/test-comparisons-<model>.json`. Full tables: each run's `metrics.md`.
 
-**RQ3, verification within the same prompt** (added 9 Dec as a separate group of tests; Holm over the 2 comparisons of each model; n = 183 requirements with gold links). Verification lowers F1 significantly for every prompt of both models:
+**RQ3, verification within the same prompt** (a separate group of tests, not part of the frozen plan; Holm over the 2 comparisons of each model; n = 183 requirements with gold links). Verification lowers F1 significantly for every prompt of both models:
 
-| Model | Prompt | F1 without → with verification | p (Holm) |
-|---|---|---|---|
-| Qwen2.5-Coder-14B | baseline | 0.249 → 0.220 | 0.003 |
-| Qwen2.5-Coder-14B | examples (best) | 0.322 → 0.279 | 0.0003 |
-| Llama-3.1-8B | baseline | 0.260 → 0.238 | 0.012 |
-| Llama-3.1-8B | definition+summary (best) | 0.312 → 0.280 | < 0.001 |
+| Model | Prompt | F1 without verification | F1 with verification | p (Holm) |
+|---|---|---|---|---|
+| Qwen2.5-Coder-14B | baseline | 0.249 | 0.220 | 0.003 |
+| Qwen2.5-Coder-14B | examples (best) | 0.322 | 0.279 | 0.0003 |
+| Llama-3.1-8B | baseline | 0.260 | 0.238 | 0.012 |
+| Llama-3.1-8B | definition+summary (best) | 0.312 | 0.280 | < 0.001 |
 
 **Exploratory: links without claims.** Qwen gave no claims for 157 of 720 accepted links (baseline) and 87 of 552 (examples); 36 and 18 of these were correct links. Keeping them instead of removing them wins back about half (baseline) and a quarter (examples) of the recall that verification loses, but F1 stays below the unverified prompt (0.234 vs 0.249; 0.285 vs 0.322). Llama almost always gave claims (1 link without claims in 4,602), so its recall loss comes from claims judged not supported. Files: `harness/runs/test-within-prompt.json`, `harness/runs/test-no-claims-keep.json` (`python3 harness/extra_tests.py within-prompt` / `no-claims-keep`).
 
@@ -81,27 +81,27 @@ Full tables, exact p-values and the stage-by-stage record: [`reports/test-timeli
 
 | Model | Prompt only | With verification |
 |---|---|---|
-| Qwen2.5-Coder-14B, baseline | 114.0 s (85.8–129.9 s) | 145.3 s (99.0–183.2 s) |
-| Qwen2.5-Coder-14B, examples (best) | 122.1 s (115.2–149.1 s) | 144.1 s (131.1–192.2 s) |
-| Llama-3.1-8B, baseline | 139.1 s (94.7–179.6 s) | 267.1 s (223.5–302.6 s) |
-| Llama-3.1-8B, definition+summary (best) | 128.1 s (114.9–140.5 s) | 212.3 s (172.6–236.9 s) |
+| Qwen2.5-Coder-14B, baseline | 114.0 s (85.8 to 129.9 s) | 145.3 s (99.0 to 183.2 s) |
+| Qwen2.5-Coder-14B, examples (best) | 122.1 s (115.2 to 149.1 s) | 144.1 s (131.1 to 192.2 s) |
+| Llama-3.1-8B, baseline | 139.1 s (94.7 to 179.6 s) | 267.1 s (223.5 to 302.6 s) |
+| Llama-3.1-8B, definition+summary (best) | 128.1 s (114.9 to 140.5 s) | 212.3 s (172.6 to 236.9 s) |
 
 Every other prompt, the time per call, the tokens and the per-project times are in [`harness/runs/laptop-timing/timing.md`](../harness/runs/laptop-timing/timing.md).
 
-**RQ4, missing answer tag** (test slice; [`harness/runs/test-missing-tag.md`](../harness/runs/test-missing-tag.md), made by `python3 harness/missing_tag_cost.py`). Average F1 with LiSSA's strict rule, and when the decision is also read from answers without the tag. These readings are used only in RQ4 (see [`reports/proposal-compliance.md`](../reports/proposal-compliance.md), section 2.5):
+**RQ4, missing answer tag** (test slice; [`harness/runs/test-missing-tag.md`](../harness/runs/test-missing-tag.md), made by `python3 harness/missing_tag_cost.py`). Average F1 with LiSSA's strict rule, and when the decision is also read from answers without the tag. These readings are used only in RQ4; RQ2 and RQ3 use LiSSA's strict rule, as frozen:
 
-| Prompt | Qwen: no tag | Qwen: strict → tag error read | Llama: no tag | Llama: strict → tag error read |
-|---|---|---|---|---|
-| Baseline | 65% | 0.249 → 0.350 | 17% | 0.260 → 0.265 |
-| + definition | 75% | 0.199 → 0.338 | 5% | 0.313 → 0.313 |
-| + summary | 76% | 0.220 → 0.350 | 25% | 0.257 → 0.267 |
-| + project | 79% | 0.213 → 0.361 | 8% | 0.254 → 0.261 |
-| + examples | 46% | 0.322 → 0.323 | 0% | 0.158 → 0.158 |
-| + definition+summary | | | 7% | 0.312 → 0.314 |
+| Prompt | Qwen: no tag | Qwen: strict | Qwen: tag error read | Llama: no tag | Llama: strict | Llama: tag error read |
+|---|---|---|---|---|---|---|
+| Baseline | 65% | 0.249 | 0.350 | 17% | 0.260 | 0.265 |
+| + definition | 75% | 0.199 | 0.338 | 5% | 0.313 | 0.313 |
+| + summary | 76% | 0.220 | 0.350 | 25% | 0.257 | 0.267 |
+| + project | 79% | 0.213 | 0.361 | 8% | 0.254 | 0.261 |
+| + examples | 46% | 0.322 | 0.323 | 0% | 0.158 | 0.158 |
+| + definition+summary | | | | 7% | 0.312 | 0.314 |
 
-Qwen's answers without the tag all start with "Yes" or "No" (the tolerant rule reads them). Llama's put the decision on the last line as `<yes>` or `<no>` (the "start or end" reading). The tag error costs Qwen 0.10–0.15 F1 without examples, and Llama at most 0.010.
+Qwen's answers without the tag all start with "Yes" or "No" (the tolerant rule reads them). Llama's put the decision on the last line as `<yes>` or `<no>` (the "start or end" reading). The tag error costs Qwen 0.10 to 0.15 F1 without examples, and Llama at most 0.010.
 
-**RQ4, error types** (test slice; best prompt with verification, τ = 0.2: Qwen `examples`, Llama `definition+summary`). For each model, 50 errors were drawn at random (seed 5187): 17 false links kept by verification, 17 false links removed by it, 16 correct links lost by it. Two coders coded all 100 independently with a codebook frozen after a 20-error pilot on dev. They gave the same code to 95 of 100 errors: Cohen's κ = 0.94 (false links 0.90, correct links lost 1.00; [`agreement.md`](../harness/runs/rq4-errors/test/agreement.md)). The 5 differences were settled with the codebook's rules ([`coder-b-notes.md`](../harness/runs/rq4-errors/test/coder-b-notes.md)). Final codes, Qwen / Llama, 16–17 errors per model and group ([`results.md`](../harness/runs/rq4-errors/test/results.md)):
+**RQ4, error types** (test slice; best prompt with verification, tau = 0.2: Qwen `examples`, Llama `definition+summary`). For each model, 50 errors were drawn at random (seed 5187): 17 false links kept by verification, 17 false links removed by it, 16 correct links lost by it. Two coders coded all 100 independently with a codebook frozen after a 20-error pilot on dev. They gave the same code to 95 of 100 errors: Cohen's kappa = 0.94 (false links 0.90, correct links lost 1.00; [`agreement.md`](../harness/runs/rq4-errors/test/agreement.md)). The 5 differences were settled with the codebook's rules ([`coder-b-notes.md`](../harness/runs/rq4-errors/test/coder-b-notes.md)). Final codes, Qwen / Llama, 16 to 17 errors per model and group ([`final-codes.md`](../harness/runs/rq4-errors/test/final-codes.md)):
 
 | Code | What it means | False link kept | False link removed |
 |---|---|---|---|
@@ -118,19 +118,19 @@ Qwen's answers without the tag all start with "Yes" or "No" (the tolerant rule r
 
 What this shows:
 
-- **Correct links are lost at the name check, not at the LLM check.** 28 of 32 lost links fail because their claims cite names that are not declared in the file. The model hardly invents names: at most 0.5% of all claims cite a name found nowhere in the project ([`names.md`](../harness/runs/rq4-errors/test/names.md)); most failing claims cite real local variables or expressions. No lost link was mainly caused by a claim about the wrong code (B3) or by a too-strict LLM check (B5).
+- **Correct links are lost at the name check, not at the LLM check.** 28 of 32 lost links fail because their claims cite names that are not declared in the file. The model hardly invents names: at most 0.5% of all claims cite a name found nowhere in the project ([`cited-names.md`](../harness/runs/rq4-errors/test/cited-names.md)); most failing claims cite real local variables or expressions. No lost link was mainly caused by a claim about the wrong code (B3) or by a too-strict LLM check (B5).
 - **The two models' kept false links differ.** Qwen's are mostly near misses: 13 of 17 work on the requirement's object (A3) or carry out its main action (A2). Llama's are mostly links with no real connection (9 of 17, A4): its claims state true but unrelated facts about the file, and the LLM check supports them (e.g. LL-K04, a health-record data class kept for a requirement about logging each access, with all 5 claims supported).
 - **Verification removes general code more than it keeps it** (A1: 9 removed, 2 kept) and keeps probable gold-standard gaps more than it removes them (A2: 9 kept, 3 removed).
 - **Probable gold-standard gaps:** 12 of 68 false links (both coders sure for 5), so part of the measured precision loss is not a real error.
-- The proposal's start codes map onto the codebook: word overlap only → A4; helper class → A1 (an interface of an application object is A2 or A3, never A1); gold-standard gap → A2; invented identifier → rare (above); input cut short → not in the sample, because a cut answer has no tag and is never an accepted link. A3 and B2 are new.
-- The shares are rough: 16–17 errors per model and group. The sample takes the same number from each model, although Llama's groups are larger (`sample-info.json`).
+- The proposal's start codes map onto the codebook: word overlap only is A4; helper class is A1 (an interface of an application object is A2 or A3, never A1); gold-standard gap is A2; invented identifier is rare (above); input cut short is not in the sample, because a cut answer has no tag and is never an accepted link. A3 and B2 are new.
+- The shares are rough: 16 to 17 errors per model and group. The sample takes the same number from each model, although Llama's groups are larger (`sample-info.json`).
 
 ## Recomputing a table
 
 ```bash
 python3 harness/analyze.py --parser strict table harness/runs/baseline__qwen2.5-coder-14b__colab-l4__dev
-python3 harness/evaluate.py --slice dev --links SMOS=<traceLinks-SMOS…csv> eTour_en=<…> iTrust=<…>
-python3 harness/error_sample.py agree --out harness/runs/rq4-errors/test    # RQ4 agreement (κ)
+python3 harness/evaluate.py --slice dev --links SMOS=<traceLinks-SMOS...csv> eTour_en=<...> iTrust=<...>
+python3 harness/error_sample.py agree --out harness/runs/rq4-errors/test    # RQ4 agreement (kappa)
 python3 harness/error_sample.py results --out harness/runs/rq4-errors/test  # RQ4 final code counts
 python3 run_rq1_benchmark.py --report-only --run-id rq1-laptop --seeds 1 --cache-dir cache-local-r2c-laptop  # RQ1 report, laptop run
 python3 run_rq1_benchmark.py --report-only --run-id rq1 --seeds 1  # RQ1 report, Colab run

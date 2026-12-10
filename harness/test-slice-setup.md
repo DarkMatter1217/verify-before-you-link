@@ -9,16 +9,16 @@ Nothing below may change once the test runs start.
 |---|---|---|
 | Best prompt, Qwen2.5-Coder-14B | Highest dev average F1 (strict) among the baseline, the four variants and the round-2 combination | `examples` (0.308; definition+examples 0.307) |
 | Best prompt, Llama-3.1-8B | Same | `definition+summary` (0.316) |
-| τ for verification | Highest average F1 of the baseline's dev verification, from {0.2, 0.4, 0.6, 0.8, 1.0}; ties go to the smaller τ | 0.2 |
+| tau for verification | Highest average F1 of the baseline's dev verification, from {0.2, 0.4, 0.6, 0.8, 1.0}; ties go to the smaller tau | 0.2 |
 | Answer parsing | LiSSA's rule (strict) for all results; tolerant only in RQ4 | strict |
 | Verification details | "Unclear" is not support; a link without claims has share 0 | as stated |
-| Wilcoxon tests | Two-sided, α = 0.05, Holm over the comparisons of one model; requirements without gold links left out | as stated |
+| Wilcoxon tests | Two-sided, alpha = 0.05, Holm over the comparisons of one model; requirements without gold links left out | as stated |
 
 ## What runs on the test slice (205 requirements: SMOS 54, eTour 46, iTrust 105)
 
-Per model, as the proposal says: the baseline, each of the four variants, the best prompt, and verification of the baseline and of the best prompt (the 2×2).
+Per model, as the proposal says: the baseline, each of the four variants, the best prompt, and verification of the baseline and of the best prompt (the 2x2).
 
-| Model | Classification runs | Verification runs (τ = 0.2 reported) |
+| Model | Classification runs | Verification runs (tau = 0.2 reported) |
 |---|---|---|
 | Qwen2.5-Coder-14B | baseline, definition, summary, project, examples | baseline, examples |
 | Llama-3.1-8B | baseline, definition, summary, project, examples, definition+summary | baseline, definition+summary |
@@ -51,4 +51,4 @@ Harness code as it ran on Colab (from each run's `run.json`): `lissa_compat.py` 
 
 ## How the test slice is run
 
-`colab/lissa_pipeline_test.sh`: per model, the requirements are processed in chunks (the first 10, 20, …, 110 per project), so all configurations of a requirement are answered close together. Every answer is saved, finished chunks are skipped after a session restart, and a final pass scores the whole slice.
+`colab/lissa_pipeline_test.sh`: per model, the requirements are processed in chunks (the first 10, 20, ..., 110 per project), so all configurations of a requirement are answered close together. Every answer is saved, finished chunks are skipped after a session restart, and a final pass scores the whole slice.

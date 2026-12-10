@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Two RQ3 analyses added after the test slice (decided on 9 Dec 2026, after the frozen tests were reported).
+"""Two extra RQ3 analyses, not part of the frozen plan in harness/test-slice-setup.md.
 
 1. within-prompt: does verification help or hurt WITHIN the same prompt? Per model, two comparisons:
    baseline vs baseline + verification, and best prompt vs best prompt + verification.
@@ -15,7 +15,7 @@
     python3 harness/extra_tests.py within-prompt [--json harness/runs/test-within-prompt.json]
     python3 harness/extra_tests.py no-claims-keep [--json harness/runs/test-no-claims-keep.json]
 
-Both use the strict (LiSSA) parsing and tau = 0.2, as frozen in FROZEN.md.
+Both use the strict (LiSSA) parsing and tau = 0.2, as frozen in test-slice-setup.md.
 """
 
 import argparse
@@ -32,7 +32,7 @@ import lissa_compat as lc
 RUNS = lc.HARNESS / "runs"
 TAU = 0.2
 PARSER = "strict"
-MODELS = {  # model tag: best prompt, as frozen in FROZEN.md
+MODELS = {  # model tag: best prompt, as frozen in test-slice-setup.md
     "qwen2.5-coder-14b": "examples",
     "llama3.1-8b": "definition+summary",
 }
@@ -66,7 +66,7 @@ def cmd_within_prompt(args):
     out = {}
     print("Verification within the same prompt (strict parsing, tau 0.2). Two-sided Wilcoxon on the F1 of each "
           "requirement; Holm over the 2 comparisons of each model.\n")
-    print("| Model | Comparison | n | changed | avg F1 without | avg F1 with | mean ΔF1 | median ΔF1 | p | p (Holm) | r | significant |")
+    print("| Model | Comparison | n | changed | avg F1 without | avg F1 with | mean \u0394F1 | median \u0394F1 | p | p (Holm) | r | significant |")
     print("|---|---|---|---|---|---|---|---|---|---|---|---|")
     for model, best in MODELS.items():
         rows = []

@@ -34,7 +34,7 @@ Notes for question A:
 - *Added in version 2:* **the same object** means the object the requirement's main action works on (e.g. the cultural object, the tourist account, the message) or its data class or table. Data about another object that only refers to it (feedback or visits about cultural objects, tags) is another object: `A4` unless another code fits.
 - *Added in version 2:* a file with no code that does anything (e.g. a servlet with only a version-number field) is `A4`.
 - Judge from the evidence on the sheet: the requirement, the file's outline (and its code when the outline is short), the model's answer and the claims. Do not trust the model's description of the code where the outline or code shows otherwise.
-- The SMOS gold standard links whole groups of use cases to whole groups of files (many SMOS requirements share the same 17–20 files). A file missing from such a group can still be `A2-GOLD-GAP` if it carries out the main action.
+- The SMOS gold standard links whole groups of use cases to whole groups of files (many SMOS requirements share the same 17 to 20 files). A file missing from such a group can still be `A2-GOLD-GAP` if it carries out the main action.
 - `A2` needs the **main** action on the **same** object. A file that only stores or shows the object's data, or does another operation with it, is `A3`.
 
 ## Question B (group L): why did verification remove a correct link?
@@ -45,7 +45,7 @@ A link is removed when fewer than 20% of its claims are supported; in this group
 |---|---|---|
 | `B1-NO-CLAIMS` | No claims | The model returned an empty list of claims (or an answer that was not valid JSON). Main code for the whole link; nothing else to judge. |
 | `B2-NOT-A-NAME` | Cited something that is not a declared name | The verdict is `identifier-not-declared`: the claim cites a local variable, a parameter, an expression or statement (`mR.insertJustify(justify, absence)`), a class from another file, an empty string, or an invented name. The claim failed before any code was checked, whether or not it was true. |
-| `B3-WRONG-CODE` | The checker was shown the wrong code | The cited name exists in the file, but the code the checker was shown cannot settle the claim because it is a different part of the file than the claim is about: a class name that matched only its constructor (the sheet says so), an expression reduced to another method (`patientDAO.getName(...)` → the method `getName`), or a claim about method X that cites method Y. |
+| `B3-WRONG-CODE` | The checker was shown the wrong code | The cited name exists in the file, but the code the checker was shown cannot settle the claim because it is a different part of the file than the claim is about: a class name that matched only its constructor (the sheet says so), an expression reduced to another method (`patientDAO.getName(...)` becomes the method `getName`), or a claim about method X that cites method Y. |
 | `B4-OVERCLAIM` | The claim says more than the code shows | The checker was shown the right code, but the claim goes beyond it, usually by restating the requirement ("changes the status to removed", "handles the InserisciRitardiAta feature") or describing behaviour the code does not have. `unsupported` or `unclear` was a fair verdict. |
 | `B5-STRICT-CHECK` | The checker was too strict | The checker was shown the right code and that code does show the claim is true, yet the verdict was `unsupported` or `unclear`. |
 | `B9-OTHER` | Other | None of the above fits. Say why in the reason. |

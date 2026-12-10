@@ -4,10 +4,10 @@
 LiSSA's rule (strict) counts an answer without a <trace>...</trace> tag as "no". The tolerant rule reads a "yes" or
 "no" at the very start of such an answer instead. For each test run this script counts the answers without the tag,
 splits them by how they start, counts the answers cut off at the 4,096-token answer limit, and scores the run with
-both rules. The difference in F1 is what this error costs. Tolerant scores are used only here (see FROZEN.md).
+both rules. The difference in F1 is what this error costs. Tolerant scores are used only here (see test-slice-setup.md).
 
 Llama writes its decision differently when it leaves out the tag: almost always as a last line "<yes>" or "<no>"
-(found on 9 Dec 2026 by reading the test answers). The tolerant rule only looks at the start of the answer, so a
+(seen by reading the test answers). The tolerant rule only looks at the start of the answer, so a
 third reading, "start or end", also takes a yes or no that stands alone on the last line (for example "<yes>" or
 "the answer is: <no>"). It was added after looking at the answers, so it only describes; nothing is chosen with it.
 
@@ -29,7 +29,7 @@ import lissa_compat as lc
 
 RUNS = lc.HARNESS / "runs"
 TAU = 0.2
-RUNS_ON_TEST = {  # model tag: the prompts run on the test slice, and the two verified ones (FROZEN.md)
+RUNS_ON_TEST = {  # model tag: the prompts run on the test slice, and the two verified ones (test-slice-setup.md)
     "qwen2.5-coder-14b": (["baseline", "definition", "summary", "project", "examples"], ["baseline", "examples"]),
     "llama3.1-8b": (["baseline", "definition", "summary", "project", "examples", "definition+summary"],
                     ["baseline", "definition+summary"]),
@@ -145,7 +145,7 @@ def main():
                          f"{row['cut_at_limit']} | {prf(row['strict'])} | {prf(row['tolerant'])} | {prf(row['start_or_end'])} | "
                          f"{row['links_added_by_tolerant']} ({row['of_these_correct']}) / "
                          f"{row['links_added_by_start_or_end']} ({row['of_these_correct_start_or_end']}) |")
-    lines += ["", "## Verification runs (τ = 0.2)", "",
+    lines += ["", "## Verification runs (\u03c4 = 0.2)", "",
               "| Model | Configuration | Strict P / R / F1 | Accepted links that would be added, never verified: tolerant (correct) / start or end (correct) |",
               "|---|---|---|---|"]
     for model, (prompts, verified) in RUNS_ON_TEST.items():

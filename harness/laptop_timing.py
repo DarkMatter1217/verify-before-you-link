@@ -2,7 +2,7 @@
 """RQ4: time the RQ2 prompts and the RQ3 verification on this laptop, with fresh calls.
 
 RQ4 asks what runtime per requirement each configuration needs on a laptop. This script runs a sample of the test
-slice on this Mac with the frozen choices of harness/FROZEN.md, through run.py and verify.py unchanged:
+slice on this Mac with the frozen choices of harness/test-slice-setup.md, through run.py and verify.py unchanged:
 
 - per model, every prompt that ran on the test slice (RQ2), then claim verification of the baseline and of the
   model's best prompt (RQ3);
@@ -15,7 +15,7 @@ What is measured, from the timing Ollama returns with every answer:
 - tokens per requirement are Ollama's prompt_eval_count and eval_count.
 
 The answers go to their own cache file, harness/cache/<model>__<chip>-timing.jsonl. No answer from Colab, RQ1 or an
-earlier laptop pilot is ever reused: every timed answer was asked on this Mac for this measurement. A call keeps the
+earlier laptop run is ever reused: every timed answer was asked on this Mac for this measurement. A call keeps the
 time it took when it was asked, so stopping and continuing changes nothing. A call that two configurations share
 (the claims of a link both accept) counts for both, as each configuration would need it on its own.
 
@@ -65,8 +65,10 @@ SLICE = "test"
 OLLAMA_VERSION = "0.40.14"  # the version of the laptop's RQ1 run (rq1-laptop/timing.md)
 EXPECTED_CHIP = "apple-m5-pro"
 LOAD_SECONDS = 1.0  # a call whose load_duration is longer than this included loading the model
+DASH = "\u2014"  # shown for an empty table cell
 
-# The frozen choices (harness/FROZEN.md): the prompts run on the test slice and the best prompt, which is verified
+# The frozen choices (harness/test-slice-setup.md): the prompts run on the test slice and the best prompt,
+# which is verified
 MODELS = {
     "qwen2.5-coder:14b": {"digest": "9ec8897f747e246e970bc5cfdda85d22f1123dc2e3d34978a010a75968716849",
                           "prompts": ["baseline", "definition", "summary", "project", "examples"],
@@ -76,7 +78,7 @@ MODELS = {
                     "best": "definition+summary"},
 }
 
-# SHA-256 of the inputs the test slice used: harness/FROZEN.md, and the summaries from the test runs' run.json
+# SHA-256 of the inputs the test slice used: harness/test-slice-setup.md, and the summaries from the test runs' run.json
 FROZEN_FILES = {
     "data/split.json": "f62dd9ab7d3c63a8f53994eb3da1bfeb600152b06156a2be2e51e20d05505e33",
     "data/candidates-rq1.json": "7cde755d62b57db7a2f2bdae62ad88992f233b845495107e69cda9ee8b6a6b14",
@@ -452,13 +454,13 @@ def model_complete(model, per_project, device):
 
 def median_iqr(values, unit=" s", digits=1):
     if len(values) < 2:
-        return "—" if not values else f"{values[0]:.{digits}f}{unit}"
+        return DASH if not values else f"{values[0]:.{digits}f}{unit}"
     q1, q2, q3 = statistics.quantiles(values, n=4)
-    return f"{q2:.{digits}f}{unit} ({q1:.{digits}f}–{q3:.{digits}f}{unit})"
+    return f"{q2:.{digits}f}{unit} ({q1:.{digits}f}\u2013{q3:.{digits}f}{unit})"
 
 
 def median(values, digits=0):
-    return "—" if not values else f"{statistics.median(values):,.{digits}f}"
+    return DASH if not values else f"{statistics.median(values):,.{digits}f}"
 
 
 def report(models, per_project, chip=None):
@@ -504,10 +506,11 @@ def report(models, per_project, chip=None):
     out = ["# RQ2 and RQ3 on the laptop: time per requirement", ""]
     out += [f"- **Machine:** {env.get('chip', '?')}, {env.get('memory_gb', '?')} GB, macOS {env.get('macos', '?')}; "
             f"Ollama {env.get('ollama_version', '?')}.",
-            f"- **Calls asked:** {stamps[0] if stamps else '—'} to {stamps[-1] if stamps else '—'}, one at a time.",
+            f"- **Calls asked:** {stamps[0] if stamps else DASH} to {stamps[-1] if stamps else DASH}, one at a time.",
             f"- **Sample:** the first {per_project} test requirements of each project, {len(pairs) // 20} in all, "
             f"{len(pairs)} candidate pairs: " + "; ".join(f"{p} {', '.join(r)}" for p, r in names.items()) + ".",
-            "- **Configurations:** the frozen choices of `harness/FROZEN.md`: every prompt that ran on the test slice, "
+            "- **Configurations:** the frozen choices of `harness/test-slice-setup.md`: "
+            "every prompt that ran on the test slice, "
             "and claim verification of the baseline and of each model's best prompt (strict parsing).", "",
             "How the times are measured:",
             "- Every answer was asked on this Mac for this measurement (cache "
@@ -533,7 +536,7 @@ def report(models, per_project, chip=None):
                        f"{median([r['prompt_tokens'] for r in reqs])} | {median([r['answer_tokens'] for r in reqs])} |")
 
     out += ["", "## RQ3: with claim verification", "",
-            "Every link a prompt accepts is verified, whatever τ is, so the time does not depend on τ.", "",
+            "Every link a prompt accepts is verified, whatever \u03c4 is, so the time does not depend on \u03c4.", "",
             "| Model | Prompt | Requirements timed | Links verified | Verification calls per requirement | "
             "Verification per requirement | Classification + verification per requirement | "
             "Tokens per requirement (prompt / answer) |",
@@ -557,7 +560,7 @@ def report(models, per_project, chip=None):
             for project in lc.PROJECTS:
                 values = [t["classification"] + t["verification"] for (m, c, p, _), t in requirements.items()
                           if m == model and c == configuration and p == project and not t["missing"]]
-                cells.append(f"{statistics.median(values):.1f} s (n = {len(values)})" if values else "—")
+                cells.append(f"{statistics.median(values):.1f} s (n = {len(values)})" if values else DASH)
             out.append(f"| {model} | {configuration} | " + " | ".join(cells) + " |")
 
     missing = sum(t["own_missing"] for t in requirements.values())
@@ -577,8 +580,8 @@ def report(models, per_project, chip=None):
             "- **Still to do:** " + (f"{missing:,} calls known so far, and verification is unfinished for "
                                      f"{unfinished} requirement(s): run the script again to finish the sample."
                                      if unfinished or missing else "nothing; the sample is complete."),
-            f"- **Ollama version during the steps:** {', '.join(versions) or '—'}"
-            + ("" if versions in ([], [OLLAMA_VERSION]) else f" — **not only {OLLAMA_VERSION}**") + ".",
+            f"- **Ollama version during the steps:** {', '.join(versions) or DASH}"
+            + ("" if versions in ([], [OLLAMA_VERSION]) else f" \u2014 **not only {OLLAMA_VERSION}**") + ".",
             "- **Server settings:** " + (", ".join(f"{k} {settings.get(k) or '(default)'}" for k in SERVER_SETTINGS)
                                          if settings else "not found") + f" (from {env.get('server_settings_source', '?')}).",
             "- **Model digests:** " + ", ".join(f"{m} `{(d or '?')[:12]}`" for m, d in

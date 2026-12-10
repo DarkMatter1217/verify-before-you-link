@@ -137,7 +137,7 @@ def cmd_test(args):
         row["p_holm"] = adjusted
     print(f"Per-requirement F1 ({args.parser} parsing; unlinked requirements: {args.unlinked}); "
           f"two-sided Wilcoxon, Holm over {len(rows)} comparison(s)\n")
-    print("| Comparison | n | changed | mean ΔF1 | median ΔF1 | p | p (Holm) | r | significant |")
+    print("| Comparison | n | changed | mean \u0394F1 | median \u0394F1 | p | p (Holm) | r | significant |")
     print("|---|---|---|---|---|---|---|---|---|")
     for row in rows:
         print(f"| {row['comparison']} | {row['n']} | {row['changed']} | {row['mean_diff']:+.3f} | "

@@ -101,7 +101,7 @@ def message_key(system, user):
 # --- Answers -------------------------------------------------------------------------------------------------------
 
 # Same matching as LiSSA's pattern: the tag must be on one line; upper and lower case count the same
-_TRACE = re.compile(r"<trace>([^\n\r\u0085  ]*?)</trace>", re.IGNORECASE | re.ASCII)
+_TRACE = re.compile(r"<trace>([^\n\r\u0085\u2028\u2029]*?)</trace>", re.IGNORECASE | re.ASCII)
 
 
 def has_trace_tag(answer):

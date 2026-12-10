@@ -7,13 +7,12 @@ For each configuration and project it reports:
 - the overlap of the accepted links (Jaccard: shared links / links in either run);
 - the average F1 over the three projects, on all requirements and on the test slice of RQ2/RQ3.
 
-    python3 reports/compare_rq1_runs.py [--out reports/rq1-laptop-vs-colab.md]
+    python3 harness/compare_rq1_runs.py [--out LiSSA-RATLR-V2/lissa/results-local/rq1-laptop-vs-colab.md]
 """
 
 import argparse
 import glob
 import pathlib
-import re
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -63,7 +62,7 @@ def main():
     out += ["", "## Decisions and links", "",
             "Same decisions: yes/no answers that agree, over the candidate pairs both runs share. "
             "Link overlap: links accepted by both runs / links accepted by either (Jaccard). "
-            "For comparison, GPT-4o's own runs with three seeds overlap 0.79–0.88.", "",
+            "For comparison, GPT-4o's own runs with three seeds overlap 0.79\u20130.88.", "",
             "| Model | Prompt | Project | Links laptop / Colab | Same decisions | Link overlap |",
             "|---|---|---|---|---|---|"]
     f1_rows = []

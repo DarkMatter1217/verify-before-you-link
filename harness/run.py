@@ -8,7 +8,7 @@ timing and token counts are kept.
 
     python3 harness/run.py --variant baseline --model qwen2.5-coder:14b --slice dev
     python3 harness/run.py ... --lissa-cache PATH/cache-local-r2c   # reuse RQ1's answers (same chip as RQ1 only)
-    python3 harness/run.py ... --limit 2       # pilot: first 2 requirements of the slice per project
+    python3 harness/run.py ... --limit 2       # quick try: first 2 requirements of the slice per project
     python3 harness/run.py ... --hours 6       # stop after 6 hours; the same command continues
     python3 harness/run.py ... --dry-run       # counts only; calls nothing
 
@@ -84,7 +84,7 @@ def predicted_links(rows, parser):
 
 
 def time_summary(rows):
-    """Median and IQR of Ollama's total_duration per call and per requirement (seconds), over timed calls."""
+    """Median and interquartile range (IQR) of Ollama's total_duration per call and per requirement (seconds), over timed calls."""
     per_call = [float(row["total_seconds"]) for row in rows if row["total_seconds"] != ""]
     per_req = {}
     for row in rows:
@@ -159,7 +159,7 @@ def main():
     candidates = json.loads(candidates_file.read_text())
     split = json.loads(evaluate.SPLIT_FILE.read_text()) if args.slice != "all" else None
     if candidates["source"]["kind"] != "lissa-cache":
-        print(f"Note: {candidates_file.name} was not computed from RQ1's embeddings; use it for pilots only.")
+        print(f"Note: {candidates_file.name} was not computed from RQ1's embeddings; use it for quick tries only.")
     device = args.device or llm.device_name()
     cache = llm.AnswerCache(args.model, device)
     variant = VARIANTS[args.variant]

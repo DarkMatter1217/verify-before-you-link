@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Checks of the harness that need no RQ1 output (check_rq1.py does the rest once RQ1's files are here).
+"""Checks of the harness that need no RQ1 output (check_rq1.py checks the parts that need RQ1's outputs).
 
 1. The prompt and system message are LiSSA's, character for character (compared with ReasoningClassifier.java).
 2. generate_key() is LiSSA's KeyGenerator: it reproduces the identifiers in the names of LiSSA's own GPT-4o result

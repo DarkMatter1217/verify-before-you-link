@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Preflight for local LiSSA runs: chooses the LLM and the embedding model for a whole run.
+"""Checks the models before a local LiSSA run (preflight) and chooses the LLM and the embedding model for the run.
 
 For each role the primary model is tried first and the fallback only if the primary is unusable:
-not pulled, fails to load, does not fit completely on the GPU, or fails a probe request.
+not downloaded, fails to load, does not fit completely on the GPU, or fails a short test request (probe).
 The choice is made once, before LiSSA starts, and does not change during the run: mixing LLMs would make
-the results uninterpretable, and mixing embedding models (bge-m3: 1024 dimensions, llama3.1: 4096) would
+the results hard to interpret, and mixing embedding models (bge-m3: 1024 dimensions, llama3.1: 4096) would
 break the cosine-similarity retrieval.
 
 The probes send the same Ollama options as LiSSA (temperature 0, seed and num_ctx; for embeddings
@@ -119,7 +119,7 @@ def try_llm(url, model, num_ctx, seed, local_models, require_full_gpu, source_te
     start = time.time()
     response = call(url, "/api/chat", {
         "model": model,
-        # The nonce keeps Ollama from reusing a cached prompt prefix, so prompt_eval_count is the full prompt length
+        # The random tag stops Ollama from reusing an earlier prompt, so prompt_eval_count counts the whole prompt
         "messages": [{"role": "system", "content": f"[{uuid.uuid4().hex[:8]}] {SYSTEM_MESSAGE}"},
                      {"role": "user", "content": prompt}],
         "stream": False,
@@ -169,8 +169,10 @@ def main():
     parser.add_argument("--num-ctx", type=int, default=16384)
     parser.add_argument("--seed", type=int, default=133742243)
     parser.add_argument("--allow-partial-gpu", action="store_true")
-    parser.add_argument("--probe-source-dirs", nargs="*", default=[], help="requirements; the largest file is probed")
-    parser.add_argument("--probe-target-dirs", nargs="*", default=[], help="code; the largest file is probed")
+    parser.add_argument("--probe-source-dirs", nargs="*", default=[],
+                        help="requirement folders; the probe uses their largest file")
+    parser.add_argument("--probe-target-dirs", nargs="*", default=[],
+                        help="code folders; the probe uses their largest file")
     parser.add_argument("--out", required=True, help="JSON file for the chosen models")
     args = parser.parse_args()
 

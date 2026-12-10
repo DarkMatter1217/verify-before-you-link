@@ -13,7 +13,7 @@ Saved answers are never logged by LiSSA, so they are left out by themselves.
 
 A requirement's time is the sum of its questions, counted only when none of its questions was left out.
 
-    python3 reports/rq1_laptop_timing.py [--run LiSSA-RATLR-V2/lissa/results-local/rq1-laptop] [--out FILE]
+    python3 harness/rq1_laptop_timing.py [--run LiSSA-RATLR-V2/lissa/results-local/rq1-laptop] [--out FILE]
 """
 
 import argparse
@@ -61,9 +61,9 @@ def question_times(lines):
 
 def median_iqr(values):
     if len(values) < 2:
-        return "—"
+        return "\u2014"
     q1, q2, q3 = statistics.quantiles(values, n=4)
-    return f"{q2:.1f} s ({q1:.1f}–{q3:.1f} s)"
+    return f"{q2:.1f} s ({q1:.1f}\u2013{q3:.1f} s)"
 
 
 def main():
